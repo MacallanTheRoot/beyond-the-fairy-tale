@@ -8,8 +8,9 @@
 # Never ships characters-ai/, original_v4_clips/, backups, tests, docs or logs.
 #
 # Public website: the chapter-6 video is a third-party recording (Cem Yılmaz) that this project has no right to
-# redistribute, so the GitHub Pages build replaces the local <video> with a click-to-load YouTube player when
-# tools/public-video.conf sets YOUTUBE_ID, or with a short note otherwise. The offline build keeps the original MP4.
+# tools/public-video.conf decides what the GitHub Pages build shows instead of the local file:
+#   VIDEO_URL  the same original MP4 hosted elsewhere (Cloudflare R2): only the <video> src changes;
+#   YOUTUBE_ID a click-to-load YouTube player; neither: a short note. The offline build keeps the local MP4.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SRC=index.html
@@ -18,20 +19,25 @@ WANT=${1:-all}
 case "$WANT" in all) TARGETS=(github-pages offline);; pages) TARGETS=(github-pages);; offline) TARGETS=(offline);;
   *) echo "usage: $0 [pages|offline]" >&2; exit 2;; esac
 VERSION="v7-$(date +%Y%m%d)-$(sha256sum "$SRC" | cut -c1-8)"
-YOUTUBE_ID=""; [[ -f tools/public-video.conf ]] && source tools/public-video.conf
+YOUTUBE_ID=""; VIDEO_URL=""; [[ -f tools/public-video.conf ]] && source tools/public-video.conf
+[[ -z "$VIDEO_URL" || "$VIDEO_URL" =~ ^https://[A-Za-z0-9.-]+/[A-Za-z0-9._/-]+\.mp4$ ]] || { echo "tools/public-video.conf: VIDEO_URL must be an https URL of an .mp4" >&2; exit 1; }
 [[ "$YOUTUBE_ID" =~ ^[A-Za-z0-9_-]{0,20}$ ]] || { echo "tools/public-video.conf: YOUTUBE_ID must be a bare video id" >&2; exit 1; }
 for t in "${TARGETS[@]}"; do rm -rf "dist/$t"; done
 mkdir -p dist
 
 # The page each target ships: offline = the source unchanged; github-pages = the source with the public video player.
-page_for() { if [[ "$1" == offline ]]; then cat "$SRC"; else python3 -I - "$SRC" "$YOUTUBE_ID" <<'PY'
+page_for() { if [[ "$1" == offline ]]; then cat "$SRC"; else python3 -I - "$SRC" "$YOUTUBE_ID" "$VIDEO_URL" <<'PY'
 import sys
-s = open(sys.argv[1], encoding='utf-8').read(); yt = sys.argv[2]
+s = open(sys.argv[1], encoding='utf-8').read(); yt = sys.argv[2]; url = sys.argv[3]
 start = s.find('<div class="cem-frame"><video id="cemVideo"')
 if start < 0:                      # sources without the video chapter are shipped unchanged
     sys.stdout.write(s); sys.exit(0)
 end = s.find('</button></div>', start) + len('</button></div>')
 assert s.count('<video') == 1 and end > start, 'unexpected video markup'
+if url:                            # the same original file, hosted elsewhere: only the source changes
+    local = 'src="assets/videos/cemyilmaz-quoete.mp4"'
+    assert s.count(local) == 1, 'local video src not found exactly once'
+    sys.stdout.write(s.replace(local, 'src="' + url + '"')); sys.exit(0)
 note = 'The original clip is shown in class from the offline copy; it is not republished on this website.'
 if yt:
     block = ('<div class="cem-frame cem-public" id="cemPublic" data-youtube="' + yt + '">'

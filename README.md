@@ -84,7 +84,7 @@ Tap, click or focus a character and press Enter for a short reaction; another ta
 | Fallback art | **Art: Classic**, or `?art=classic` (lightest: `?art=classic&lowperf=1`) |
 | Sound | off by default; never needed |
 
-**The video (chapter 6, offline copy):** press **Play video**. It plays once, with its original sound, and uses the browser's own controls (pause, volume, full screen). Leaving the chapter pauses it and leaves its full screen. Nothing plays or downloads before the click.
+**The video (chapter 6):** press **Play video**. It plays once, with its original sound, and uses the browser's own controls (pause, volume, full screen). Leaving the chapter pauses it and leaves its full screen. If the video can't load, it retries once by itself, then shows **Try again** and a pointer to the offline copy. Nothing plays or downloads before the click.
 
 Keyboard shortcuts never fire while a text field is focused. All controls are buttons with visible focus and work by touch.
 
@@ -143,7 +143,7 @@ This produces `dist/github-pages/` and `dist/offline/`, with checksums and a `VE
 
 After a new deploy, ask the presenter to hard-refresh (Ctrl+Shift+R) so the browser doesn't serve the old version from cache. `VERSION.txt` shows which build is live.
 
-The public site does not include the Cem Yılmaz video. Chapter 6 shows a note there instead, or a click-to-load YouTube player once `YOUTUBE_ID` is set in `tools/public-video.conf`.
+**The video on the public site:** it streams the same original file from Cloudflare R2 (https://pub-a9422d6480634cc4898df84db2b2dfa8.r2.dev/cemyilmaz-quoete.mp4), byte-identical to the local copy, via `VIDEO_URL` in `tools/public-video.conf`. The MP4 is not in the repository. The R2 address is Cloudflare's `r2.dev` development domain, which is rate-limited. From the test machine, 8 of 12 `curl` connections were reset and 1 of 5 browser playbacks failed (all others played and seeked correctly). So use the offline copy in class, or connect a custom domain to the bucket.
 
 **Offline (USB, recommended for the lesson):** run `tools/build_dist.sh offline` on the machine that has the video, copy the whole `dist/offline/` folder and open `index.html`. The page needs its `assets/` folder beside it. The folder includes the original video (90 MB), byte-identical to `assets/videos/cemyilmaz-quoete.mp4`.
 
@@ -161,7 +161,7 @@ node tests/v5-flows.cjs index.html
 node tests/v7-slice.cjs index.html
 ```
 
-`node tests/regression.cjs` runs 77 checks; `tests/hero-scene.cjs` runs 64 checks on the opening scene; `tests/finale.cjs` runs 51 checks on the video and thank-you chapters (8–9 on the public build); `tests/v5-flows.cjs` runs 189 classroom-flow checks; `tests/v7-slice.cjs` checks the walk-on, the exit and every cancel path. `tests/studio.cjs` (82 checks), `atlas-playback.cjs`, `contrast-audit.cjs` and `unslop-audit.cjs` cover the rest. Results and what was *not* verified: [`docs/V7_QA_REPORT.md`](docs/V7_QA_REPORT.md).
+`node tests/regression.cjs` runs 77 checks; `tests/hero-scene.cjs` runs 64 checks on the opening scene; `tests/finale.cjs` runs 55 checks on the video and thank-you chapters, including seeking and the no-network fallback; `tests/v5-flows.cjs` runs 189 classroom-flow checks; `tests/v7-slice.cjs` checks the walk-on, the exit and every cancel path. `tests/studio.cjs` (82 checks), `atlas-playback.cjs`, `contrast-audit.cjs` and `unslop-audit.cjs` cover the rest. Results and what was *not* verified: [`docs/V7_QA_REPORT.md`](docs/V7_QA_REPORT.md).
 
 ## Known limitations
 
@@ -169,14 +169,14 @@ node tests/v7-slice.cjs index.html
 - Not measured on the real smart board, and not deployed to live GitHub Pages.
 - The AI character clips drift slightly in anatomy between frames. The pigs have no drawn startled, flee or celebrate poses, so those reactions are motion on the master drawings. See [`docs/ART_DIRECTION.md`](docs/ART_DIRECTION.md) for the specification of frames that would fix this.
 - The brick pig's navy overalls resemble an element of Disney's 1933 *Practical Pig*. Judge this before public posting.
-- The Cem Yılmaz clip is a third-party recording. It's used only in the offline classroom copy, and no rights to it are claimed. It isn't in the repository or on the public site.
+- The Cem Yılmaz clip is shared with permission, as confirmed by the project owner. It's not in the repository: the public site streams it from Cloudflare R2, and the offline copy ships the local file. The `r2.dev` domain is rate-limited and was unreliable in tests (see "Build and deploy").
 
 ## Credits, sources and licensing
 
 - **Text:** Joseph Jacobs (collector), "The Story of the Three Little Pigs", in *English Fairy Tales* (London, 1890). Public domain. Read via [CommonLit](https://www.commonlit.org/texts/the-three-little-pigs/) and [SurLaLune](https://www.surlalunefairytales.com/oldsite/threepigs/index.html). Softened retelling compared: [seojaestory.app lesson](https://www.seojaestory.app/lesson/the-three-little-pigs) (one example only).
 - **Character art:** AI-generated for this project. The tool and prompts were not recorded in this repository. No rights beyond the project's own use are claimed. Provenance per file: [`docs/ASSET_MANIFEST.md`](docs/ASSET_MANIFEST.md).
 - **Fonts:** Noto Serif Display, Noto Serif and Noto Sans, © Google, SIL Open Font License 1.1 (`assets/fonts/LICENSE-NOTO.txt`).
-- **Video (chapter 6):** Cem Yılmaz. Shown unmodified in the offline classroom copy only; all rights remain with the rights holder. The sentence beside it is our interpretation, not a quotation.
+- **Video (chapter 6):** Cem Yılmaz, shared with permission. Shown unmodified (offline copy: local file; public site: streamed from Cloudflare R2); all rights remain with the rights holder. The sentence beside it is our interpretation, not a quotation.
 - **Design process:** an earlier polish pass used the *unslop* method by Damir Sokolovsky (CC BY 4.0).
 - **Presented by** Hamza Efe Şahinbaş.
 - No third-party JavaScript libraries are used.

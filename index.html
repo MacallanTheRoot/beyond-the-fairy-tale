@@ -475,6 +475,8 @@ body[data-ch="7"]{background-color:#314149}
 .thanks-card p{font-family:var(--sb-serif);font-size:clamp(18px,1.8vw,22px);line-height:1.5;color:var(--sb-ink2);margin:0 auto;max-width:34em}
 .thanks-card .thanks-credit{margin-top:28px;font-family:var(--sb-sans);font-weight:600;color:var(--sb-ink)}
 @media(max-width:950px){.cem-layout{grid-template-columns:1fr;justify-items:center}.cem-frame{height:min(62vh,560px)}}
+.cem-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px;text-align:center;background:#000;color:#e9dfc9;font-family:var(--sb-serif);font-size:15px;line-height:1.45}
+.cem-fallback[hidden]{display:none}.cem-fallback p{margin:0}.cem-fallback .cem-play{position:static;translate:none}
 </style>
 </head>
 <body>
@@ -660,7 +662,7 @@ body[data-ch="7"]{background-color:#314149}
 </section>
 <section class="page cem" data-chapter="A thought from Cem Yılmaz" id="p6">
   <div class="cem-layout"><div class="cem-text"><p class="eyebrow">Chapter 6: A thought to take home</p><h2>A Thought from Cem Yılmaz</h2><p class="lead-sm">The brick house did not stop the wolf from coming. It gave the third pig a way to face him. In this short clip, Cem Yılmaz reflects on luck and preparation.</p><div class="insight cem-reading"><b>Our reading</b>Preparation does not guarantee success, but it helps us face the unexpected.</div><p class="micro cem-note">This sentence is our interpretation of his reflections, not a quotation from him.</p></div>
-  <figure class="cem-video"><div class="cem-frame"><video id="cemVideo" controls preload="none" playsinline src="assets/videos/cemyilmaz-quoete.mp4" aria-label="Video: Cem Yılmaz on luck and preparation"></video><button type="button" class="cem-play" id="cemPlay"><span aria-hidden="true">▶</span> Play video</button></div><figcaption>Video: Cem Yılmaz</figcaption></figure></div>
+  <figure class="cem-video"><div class="cem-frame"><video id="cemVideo" controls preload="none" playsinline src="assets/videos/cemyilmaz-quoete.mp4" aria-label="Video: Cem Yılmaz on luck and preparation"></video><button type="button" class="cem-play" id="cemPlay"><span aria-hidden="true">▶</span> Play video</button><div class="cem-fallback" id="cemFallback" role="status" hidden><p>The video could not load. Check the network connection and try again, or use the offline classroom copy.</p><button type="button" class="cem-play" id="cemRetry">Try again</button></div></div><figcaption>Video: Cem Yılmaz</figcaption></figure></div>
   <aside class="host-notes">A thought to take home (about 1 min): “The brick house did not stop the wolf from coming. It gave the third pig a way to face him.” Click Play; the clip plays with its own sound. The sentence on screen is our reading, not his words.</aside>
 </section>
 <section class="page thanks" data-chapter="Thank you" id="p7">
@@ -1041,8 +1043,13 @@ const heroScene=(()=>{
 window.heroScene=heroScene;
 /* === V7 FINALE: the chapter-6 video plays only when clicked; leaving the chapter pauses it and leaves its full screen === */
 (function(){const v=document.getElementById('cemVideo'),b=document.getElementById('cemPlay'),sec=document.getElementById('p6');if(!v||!b||!sec)return;
- const sync=()=>{b.hidden=!(v.paused&&(v.currentTime===0||v.ended))};
- b.addEventListener('click',()=>{const r=v.play();if(r&&r.catch)r.catch(()=>{})});
+ const fb=document.getElementById('cemFallback'),retry=document.getElementById('cemRetry');let retried=false;
+ const sync=()=>{b.hidden=!(fb&&fb.hidden)||!(v.paused&&(v.currentTime===0||v.ended))};
+ const start=()=>{const r=v.play();if(r&&r.catch)r.catch(()=>{})};
+ b.addEventListener('click',()=>{retried=false;start()});
+ // Load failure: retry once (hosts sometimes refuse a single connection), then show the fallback with Try again.
+ v.addEventListener('error',()=>{if(!fb)return;if(!retried&&sec.classList.contains('current')){retried=true;v.load();start();return}fb.hidden=false;sync()});
+ if(retry)retry.addEventListener('click',()=>{fb.hidden=true;retried=false;v.load();start();sync()});
  ['play','pause','ended','emptied'].forEach(e=>v.addEventListener(e,sync));
  new MutationObserver(()=>{if(sec.classList.contains('current'))return;if(!v.paused)v.pause();
    const fe=document.fullscreenElement||document.webkitFullscreenElement,exit=document.exitFullscreen||document.webkitExitFullscreen;

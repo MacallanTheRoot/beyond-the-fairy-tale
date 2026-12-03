@@ -3,7 +3,7 @@
 ## Ground rules
 
 - `index.html` is the single source. The project is a git repository (`main` deploys to GitHub Pages; `develop` is for ongoing work, merged into `main` to publish). The local `backup/` folder, not committed, still holds read-only snapshots of every round with checksums (`round7-v6-baseline/` is the state before V7).
-- Never commit the Cem Yılmaz video: `.gitignore` excludes `assets/videos/`. The public build swaps it out (`tools/public-video.conf`).
+- Never commit the Cem Yılmaz video: `.gitignore` excludes `assets/videos/`. The public build points the `<video>` at the hosted copy (`VIDEO_URL` in `tools/public-video.conf`, Cloudflare R2); the offline build ships the local file.
 - Change it with small exact-match patch scripts (`tools/patch_*.py`). Each one fails without writing anything if its target text isn't found exactly once. Run the tests after every patch.
 - No frameworks, no build step, no runtime network requests. JavaScript stays ES2017: **no `?.` or `??`**, because older smart-board engines would fail to parse the whole script.
 - Educational text (the endings, insights, jury wording, quiz questions and explanations, result sentences) changes only deliberately, and is checked with a word diff.

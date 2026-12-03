@@ -19,7 +19,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   if (fs.existsSync(ORIGINAL)) check('source video is the untouched original (SHA-256)', sha(ORIGINAL) === ORIGINAL_SHA, sha(ORIGINAL));
   const html = /^https?:/.test(arg) ? null : fs.readFileSync(path.resolve(arg), 'utf8');
   const PUBLIC = /^https?:/.test(arg) ? null : html.includes('id="cemPublic"'); // null: decided after loading
-  if (html && !PUBLIC) { const local = path.join(path.dirname(path.resolve(arg)), 'assets/videos/cemyilmaz-quoete.mp4');
+  if (html && !PUBLIC && html.includes('src="assets/videos/cemyilmaz-quoete.mp4"')) { const local = path.join(path.dirname(path.resolve(arg)), 'assets/videos/cemyilmaz-quoete.mp4');
     check('video next to this page is byte-identical to the original', fs.existsSync(local) && sha(local) === ORIGINAL_SHA, local); }
   const b = await pw.chromium.launch();
   async function open(q, opts = {}) {
@@ -27,7 +27,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     const ctx = await b.newContext({ viewport: { width: vp[0], height: vp[1] }, reducedMotion: opts.reduce ? 'reduce' : 'no-preference' });
     const media = [], ext = [];
     await ctx.route('**/*', r => { const u = r.request().url(); if (/\.mp4/.test(u)) media.push(u);
-      const own = /^https?:/.test(URL) && u.startsWith(new (require('url').URL)(URL).origin + '/');
+      const own = (/^https?:/.test(URL) && u.startsWith(new (require('url').URL)(URL).origin + '/')) || /^https:\/\/[^/]+\/cemyilmaz-quoete\.mp4/.test(u); // page origin, or the hosted video
+      if (opts.blockVideo && /\.mp4/.test(u)) { media.push(u); return r.abort('internetdisconnected'); }
       if (!own && !/^(file|https?:\/\/(127\.0\.0\.1|localhost))/.test(u)) { ext.push(u); return r.abort(); } return r.continue(); });
     const p = await ctx.newPage(), errs = [];
     p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
@@ -76,7 +77,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       return { controls: v.controls, preload: v.getAttribute('preload'), autoplay: v.autoplay || v.hasAttribute('autoplay'), muted: v.muted || v.hasAttribute('muted'),
         loop: v.loop, src: v.getAttribute('src'), tracks: v.querySelectorAll('track').length, sources: v.querySelectorAll('source').length }; });
     check('video: native controls, preload="none", no autoplay, not muted, no loop', attrs.controls && attrs.preload === 'none' && !attrs.autoplay && !attrs.muted && !attrs.loop, attrs);
-    check('video: the original file, no subtitles or other sources', attrs.src === 'assets/videos/cemyilmaz-quoete.mp4' && attrs.tracks === 0 && attrs.sources === 0, attrs);
+    const remote = /^https:\/\/[^/]+\/cemyilmaz-quoete\.mp4$/.test(attrs.src);
+    check(`video: the original file (${remote ? 'hosted copy, public build' : 'local'}), no subtitles or other sources`, (attrs.src === 'assets/videos/cemyilmaz-quoete.mp4' || remote) && attrs.tracks === 0 && attrs.sources === 0, attrs);
     check('chapters: 8, counter shows "/ 08"', await p.evaluate(() => pages.length === 8 && document.getElementById('pagecount').textContent === '01 / 08' && document.querySelectorAll('.dot').length === 8));
     await p.keyboard.press('PageDown'); await p.keyboard.press('PageDown'); await p.keyboard.press('PageDown');
     await p.keyboard.press('PageDown'); await p.keyboard.press('PageDown'); await p.keyboard.press('PageDown'); await wait(400);
@@ -90,9 +92,13 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       return { f: [f.x, f.y, f.width, f.height].map(Math.round), barTop: Math.round(bar.top), textRight: Math.round(t.right), vw: innerWidth }; });
     check('9:16 frame, uncropped (object-fit: contain), clear of the bottom bar', Math.abs(box.f[2] / box.f[3] - 9 / 16) < .01 && box.f[1] + box.f[3] <= box.barTop && box.f[0] + box.f[2] <= box.vw && box.f[0] >= box.textRight, box);
     if (SHOTS) await p.screenshot({ path: path.join(SHOTS, '08-cem-yilmaz.png') });
-    await p.click('#cemPlay'); await wait(2500); s = await vs(p);
+    await p.click('#cemPlay'); await p.waitForFunction(() => document.getElementById('cemVideo').currentTime > 0.8, null, { timeout: 20000 }).catch(() => {}); s = await vs(p);
     check('click Play: plays the original 1080x1920 video', !s.paused && s.t > 0.8 && s.w === 1080 && s.h === 1920 && !s.playBtn, s);
     check('plays with its own sound (not muted, full volume, audio decoded)', !s.muted && s.volume === 1 && s.audio > 0, s);
+    // Seeking: jump to 20 s (range requests), playback continues from there.
+    const seek = await p.evaluate(() => new Promise(res => { const v = document.getElementById('cemVideo'), tm = setTimeout(() => res('timeout'), 20000);
+      v.addEventListener('seeked', () => { clearTimeout(tm); setTimeout(() => res({ t: +v.currentTime.toFixed(2), paused: v.paused }), 1200); }, { once: true }); v.currentTime = 20; }));
+    check('seeking to 20 s works and playback continues', seek && seek.t >= 20 && seek.t < 23 && !seek.paused, seek);
     check('object-fit keeps the whole picture', await p.evaluate(() => getComputedStyle(document.getElementById('cemVideo')).objectFit === 'contain'));
     // Full screen on the video (user activation from the click above), then leave the chapter.
     await p.evaluate(() => document.getElementById('cemVideo').requestFullscreen()).catch(() => {}); await wait(500); s = await vs(p);
@@ -121,6 +127,21 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     check('no console errors', errs.length === 0, errs.join(' | '));
     await ctx.close();
   }
+  // 1b. Network unavailable: one automatic retry, then the fallback message with Try again.
+  {
+    const { ctx, p, errs, media } = await open('art=studio&lowperf=0', { blockVideo: true });
+    await p.evaluate(() => go(6)); await wait(300); await p.click('#cemPlay');
+    await p.waitForFunction(() => !document.getElementById('cemFallback').hidden, null, { timeout: 15000 }).catch(() => {});
+    const F = await p.evaluate(() => ({ fb: !document.getElementById('cemFallback').hidden, text: document.getElementById('cemFallback').innerText,
+      play: !document.getElementById('cemPlay').hidden, retry: !!document.getElementById('cemRetry').offsetParent }));
+    check('no network: fallback message and Try again shown, Play hidden (after one automatic retry)', F.fb && /could not load/.test(F.text) && /offline classroom copy/.test(F.text) && F.retry && !F.play && media.length >= 2, { F, attempts: media.length });
+    await p.click('#cemRetry'); await wait(200);
+    check('Try again: tries to load again', media.length >= 3, media.length);
+    await p.evaluate(() => go(7)); await p.evaluate(() => go(6)); await wait(200);
+    check('no network: no script errors (only the failed loads)', errs.every(e => /ERR_|Failed to load resource/.test(e)), errs.join(' | '));
+    await ctx.close();
+  }
+
   // 2. Modes and viewports: layout fits, nothing plays by itself.
   for (const [q, vp, label, reduce] of [['art=classic&lowperf=0', [1280, 720], 'Classic 1280x720'], ['art=studio&lowperf=1', [1280, 720], 'low perf 1280x720'],
     ['art=studio&lowperf=0', [1280, 720], 'reduced motion 1280x720', true], ['art=studio&lowperf=0', [1920, 1080], 'Studio 1920x1080'],

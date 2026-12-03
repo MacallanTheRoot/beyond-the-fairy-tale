@@ -32,6 +32,13 @@
 - **Release:** `tools/build_dist.sh` builds `dist/github-pages` and `dist/offline` (only referenced files, checksums, `VERSION.txt`).
 - **Tests:** `tests/v7-slice.cjs`, `tests/contrast-audit.cjs`, `tests/sections.cjs`.
 
+### V7 public video and network fallback
+
+- **Public site:** chapter 6 streams the original MP4 from Cloudflare R2 (`VIDEO_URL` in `tools/public-video.conf`). The file is byte-identical to the local copy: R2 ETag = MD5 `84f23e1b…a825`, 90,166,410 B. It is still not in the repository.
+- **Fallback:** if the video can't load, the page retries once, then shows "could not load", a **Try again** button and a pointer to the offline copy (`tools/patch_v7_video_fallback.py`).
+- **Walk-on:** the walk-on atlas is preloaded first (`tools/patch_v7_preload.py`).
+- **Tests:** `tests/finale.cjs` adds seeking and the no-network fallback (55 checks).
+
 ### V7 finale
 
 - **Chapter 6, "A Thought from Cem Yılmaz":**

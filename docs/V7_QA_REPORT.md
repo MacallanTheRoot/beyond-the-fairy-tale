@@ -9,7 +9,8 @@ All results are local runs: Playwright 1.x with its bundled Chromium 159 on Linu
 | Release gate | `d448f37c1325633e` | V7 storybook + slice + quiz review; snapshot in `backup/round7-v7-pre-homepage/` (local) |
 | Integrated | `f3b3c6ba345d3a1d` | gate + homepage scene (`tools/patch_v7_homepage.py`) + chapters 6–7 (`tools/patch_v7_finale.py`) |
 | First publication | `08c313413d4cd812` | integrated + one CSS fix: the **Play video** button radius (999 px → 6 px), found by the unslop audit |
-| **Final** | `860008708566373b` | + walk-on atlas preloaded first (`tools/patch_v7_preload.py`), found on live GitHub Pages |
+| Walk-on fix | `860008708566373b` | + walk-on atlas preloaded first (`tools/patch_v7_preload.py`), found on live GitHub Pages |
+| **Final** | `3331f51cb71d8607` | + chapter-6 network fallback (`tools/patch_v7_video_fallback.py`); the public build streams the video from Cloudflare R2 |
 
 ## Commands
 
@@ -113,7 +114,45 @@ On `86000870` locally:
 | Finale | 51/51 |
 | Atlas sync | OK |
 
-This fix is committed on `develop` but not yet deployed, so the live site still runs `08c31341`.
+The fix was deployed as `86000870` (commit `c437e3e`). On the live site the slice test then passed 30/30 on three consecutive runs.
+
+### Cloudflare R2 video (public build) and network fallback (`3331f51c`)
+
+The object is https://pub-a9422d6480634cc4898df84db2b2dfa8.r2.dev/cemyilmaz-quoete.mp4.
+
+- **Type and size:** `Content-Type: video/mp4`, 90,166,410 B.
+- **Same bytes:** ETag `84f23e1b202d770315d571519100a825` equals the MD5 of the local original.
+- **Seeking:** range requests answer `206 Partial Content`, with `Accept-Ranges: bytes`.
+- **CORS:** none sent; a plain `<video src>` doesn't need it.
+
+Reliability from the test machine was poor:
+
+- 8 of 12 `curl` connections were reset during the TLS handshake;
+- in 5 Chromium playbacks, 1 failed and 1 took 6.2 s to start;
+- the other 4 played 1080×1920 with audio and seeked to 20 s correctly.
+
+Cloudflare documents `r2.dev` as rate-limited and not meant for production.
+
+| Run | Result |
+|---|---|
+| Source: regression, Studio / Classic | 77/77 · 77/77 |
+| Source: flows 1280×720 | 189/189 |
+| Source: homepage scene | 64/64 |
+| Source: finale | 55/55 |
+| Source: Studio matrix | 82/82 |
+| Source: slice | 30/30 |
+| Source: contrast | 0 failures |
+| Source: unslop audit | clean |
+| Public build from `git archive`, nested HTTP, real R2 video: regression, Studio / Classic | 77/77 · 77/77 |
+| Public build: flows | 189/189 |
+| Public build: homepage scene | 64/64 |
+| Public build: finale | 54/54 |
+
+The finale suite now also covers:
+
+- seeking to 20 s while playing;
+- no network: one automatic retry, then the fallback with **Try again** and a pointer to the offline copy;
+- **Try again** reloading the video.
 
 ## Fixes made in this phase
 
