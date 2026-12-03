@@ -908,8 +908,8 @@ const aiCharacters=(()=>{
    later(()=>{const id=tasks.get(wc);if(id!==undefined){cancelAnimationFrame(id);tasks.delete(wc)}wc.getAnimations().forEach(a=>a.cancel());wolfGone=true;active=false;w.style.visibility='hidden';wc.style.display='none';
      p.animate([{transform:pigT(0,0,-1)},{transform:pigT(0,-14,-1)},{transform:pigT(0,0,-1)}],{duration:340,iterations:3,easing:'ease-out'})},2700)}
  function preload(){if(preloaded||!studio())return;preloaded=true;
-  // Only preload the most likely first scene; other clips are fetched on demand.
-  const order=['wolf-house-falls','wolf-house-stands','wolf-walk',mat+'-building','wolf-anger','wolf-run','straw-building','sticks-building','bricks-building'];
+  // Walk-on first (needed the moment chapter 2 opens), then the most likely first scene; others on demand.
+  const order=['wolf-walk','wolf-house-falls','wolf-house-stands',mat+'-building','wolf-anger','wolf-run','straw-building','sticks-building','bricks-building'];
   const fn=()=>order.reduce((chain,n)=>chain.then(()=>studio()?download(n):null),Promise.resolve());
   if('requestIdleCallback' in window)requestIdleCallback(fn,{timeout:2600});else setTimeout(fn,1100);
  }

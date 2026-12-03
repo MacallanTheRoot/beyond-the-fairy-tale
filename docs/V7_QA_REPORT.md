@@ -8,7 +8,8 @@ All results are local runs: Playwright 1.x with its bundled Chromium 159 on Linu
 |---|---|---|
 | Release gate | `d448f37c1325633e` | V7 storybook + slice + quiz review; snapshot in `backup/round7-v7-pre-homepage/` (local) |
 | Integrated | `f3b3c6ba345d3a1d` | gate + homepage scene (`tools/patch_v7_homepage.py`) + chapters 6–7 (`tools/patch_v7_finale.py`) |
-| **Final** | `08c313413d4cd812` | integrated + one CSS fix: the **Play video** button radius (999 px → 6 px), found by the unslop audit |
+| First publication | `08c313413d4cd812` | integrated + one CSS fix: the **Play video** button radius (999 px → 6 px), found by the unslop audit |
+| **Final** | `860008708566373b` | + walk-on atlas preloaded first (`tools/patch_v7_preload.py`), found on live GitHub Pages |
 
 ## Commands
 
@@ -86,6 +87,34 @@ The build has 36 assets, 3,004,100 B, and no video. It was served at a nested `/
 
 The server log showed 958 × `200` and 5 × `304`, with no request outside the prefix. The YouTube variant was checked with a dummy video id: nothing loads before the click, a click loads the no-cookie player, and leaving the chapter removes it (9/9).
 
+### Live GitHub Pages (https://macallantheroot.github.io/beyond-the-fairy-tale/, build `08c31341`)
+
+| Suite | Result |
+|---|---|
+| Regression, Studio / Classic | 76/77 · 77/77; then Studio 77/77 on two reruns |
+| Homepage scene | 64/64 |
+| Finale, public variant | 8/8 |
+| Flows 1280×720 | 189/189 |
+| Slice | 29/30, reproducible |
+
+The one Studio regression failure was a single 50.1 ms frame against a 50 ms limit. It did not recur on two reruns.
+
+The slice failure was the walk-on not playing on entering chapter 2, 2.5 s after load. Over a real network, the walk atlas (103 kB) was queued behind the two house atlases (1.36 MB), and the walk-on waits only 600 ms for it. Fixed by preloading the walk atlas first.
+
+On `86000870` locally:
+
+| Suite | Result |
+|---|---|
+| Slice | 30/30 |
+| Studio matrix | 82/82 |
+| Regression, Studio / Classic | 77/77 · 77/77 |
+| Flows 1280×720 | 189/189 |
+| Homepage scene | 64/64 |
+| Finale | 51/51 |
+| Atlas sync | OK |
+
+This fix is committed on `develop` but not yet deployed, so the live site still runs `08c31341`.
+
 ## Fixes made in this phase
 
 1. **Panic-run loop:** it kept drawing on a hidden canvas after the wolf left. Its draw loop and animation are now cancelled.
@@ -97,7 +126,8 @@ The server log showed 958 × `200` and 5 × `304`, with no request outside the p
    - Two acting beats were changed after visual review. The wolf's fists frame moved to his tap reaction only, and pig 1's "surprise" is now a recoil hop, because no drawn surprise pose exists.
 6. **Chapter count 6 → 8:** regression, contrast, unslop and sections now read the count from the page. This covers the counter, the last dot and the screen-reader announcement, which was "Chapter 2 of 6".
 7. **Play video button:** the pill shape was flagged by the unslop audit and changed to a 6 px radius.
-8. **Release build:** it did not ship the homepage atlases, whose names are built in script. Fixed: `tools/build_dist.sh` now reads `file:'hero-…'`. The public build replaces the video. The offline build ships it byte for byte, checked with `cmp` and by SHA-256 in `tests/finale.cjs`.
+8. **Walk-on preload:** the walk atlas is now preloaded first (on `develop`); see the live results above.
+9. **Release build:** it did not ship the homepage atlases, whose names are built in script. Fixed: `tools/build_dist.sh` now reads `file:'hero-…'`. The public build replaces the video. The offline build ships it byte for byte, checked with `cmp` and by SHA-256 in `tests/finale.cjs`.
 
 ## Not verified
 
