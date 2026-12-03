@@ -174,4 +174,19 @@ The finale suite now also covers:
 - **Live GitHub Pages:** checked once after the push; see the README.
 - **Audible sound:** only that the audio is decoded, not muted and at full volume. Speakers were not tested.
 - **Other browsers:** Firefox and Safari were not run.
-- **Pending at the time of the first publication:** a clean performance remeasurement and an offline-copy rebuild of the final source. Results are added to `docs/PERFORMANCE.md` and here when finished.
+- **Offline copy of the final source** (`3331f51c`, `file://`, network blocked):
+
+  | Check | Result |
+  |---|---|
+  | `index.html` | identical to the source |
+  | Video SHA-256 | `f8321d2f…612d`, identical to the original |
+  | Regression, Studio / Classic | 77/77 · 77/77 |
+  | Flows 1280×720 | 189/189 |
+  | Slice | 30/30 |
+  | Homepage scene | 64/64 |
+  | Finale | 55/55 |
+
+  The first finale run gave 54/55 because of a boundary bug in the test, which I had introduced: it waited for `currentTime > 0.8` and then compared a value rounded to two decimals with `> 0.8`. The test now waits for 1.2 s.
+
+  Source flows at 1024×768, 1920×1080 and 390×844 were 189/189 each.
+- **Performance:** measured; see `docs/PERFORMANCE.md`.

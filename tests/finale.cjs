@@ -92,7 +92,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       return { f: [f.x, f.y, f.width, f.height].map(Math.round), barTop: Math.round(bar.top), textRight: Math.round(t.right), vw: innerWidth }; });
     check('9:16 frame, uncropped (object-fit: contain), clear of the bottom bar', Math.abs(box.f[2] / box.f[3] - 9 / 16) < .01 && box.f[1] + box.f[3] <= box.barTop && box.f[0] + box.f[2] <= box.vw && box.f[0] >= box.textRight, box);
     if (SHOTS) await p.screenshot({ path: path.join(SHOTS, '08-cem-yilmaz.png') });
-    await p.click('#cemPlay'); await p.waitForFunction(() => document.getElementById('cemVideo').currentTime > 0.8, null, { timeout: 20000 }).catch(() => {}); s = await vs(p);
+    await p.click('#cemPlay'); await p.waitForFunction(() => document.getElementById('cemVideo').currentTime > 1.2, null, { timeout: 20000 }).catch(() => {}); s = await vs(p);
     check('click Play: plays the original 1080x1920 video', !s.paused && s.t > 0.8 && s.w === 1080 && s.h === 1920 && !s.playBtn, s);
     check('plays with its own sound (not muted, full volume, audio decoded)', !s.muted && s.volume === 1 && s.audio > 0, s);
     // Seeking: jump to 20 s (range requests), playback continues from there.
