@@ -1,0 +1,40 @@
+--- a/index.html
++++ b/index.html
+@@ -276,6 +276,37 @@
+ .ballot strong{font-weight:600}.quiz-option{background:var(--u-raised);border-color:var(--u-line)}.quiz-option:hover:not(:disabled){border-color:var(--u-line2)}
+ strong,b{font-weight:600}
+ /* === end UNSLOP LAYER === */
++/* Studio V5.2 — presenter-board layout refinements.
++   Keep the full jury tally clear of the persistent footer at 720p,
++   and give phone controls one scrollable, touch-sized row. */
++@media (min-width:951px) and (max-height:800px){
++ #p3 .jury-results{padding:11px 14px}
++ #p3 .jury-results .big-number{font-size:44px;margin-top:7px!important;margin-bottom:5px}
++ #p3 .jury-results .sidenote{margin-bottom:9px!important}
++ #p3 .vote-line{margin-bottom:7px}
++ #p3 .vote-line .label{margin-bottom:5px}
++ #p3 .jury-prompt{margin-top:9px;padding-top:9px;font-size:13px;line-height:1.35}
++ #p3 .jury-cards{gap:6px}
++ #p3 .ballot{min-height:54px}
++}
++@media (max-width:650px){
++ .topbar{display:block;position:relative;padding:10px 14px 7px}
++ .topbar .logo{display:block;font-size:15px;line-height:1.35;white-space:nowrap}
++ .navmeta{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:8px;overflow-x:auto;
++    padding:9px 1px 4px;scrollbar-width:thin;overscroll-behavior-x:contain;
++    -webkit-overflow-scrolling:touch}
++ #chapterName{display:none}
++ .navmeta .tinybtn{flex:0 0 auto;min-height:42px;padding:9px 12px;white-space:nowrap;font-size:12px}
++ .bottombar{flex-wrap:nowrap;gap:8px;padding:7px 10px;min-height:56px}
++ .bottombar>div:first-child{gap:0!important}
++ #pagecount{display:none}
++ .progress .dot{width:24px;height:32px}
++ .progress .dot.active{width:32px}
++ .progress .dot.active::after{width:26px}
++ .small-controls{gap:5px}
++ .small-controls button{min-height:40px;padding:9px 9px;font-size:12px;white-space:nowrap}
++}
++
+ </style>
+ </head>
+ <body>

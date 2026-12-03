@@ -1,0 +1,58 @@
+  <svg id="wolfRig" class="wolf rig" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+    <defs><clipPath id="w-eyeclip"><ellipse cx="147" cy="65" rx="9" ry="10"/></clipPath></defs>
+    <g id="w-all" stroke="#15212a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <g id="w-legs">
+        <rect x="70" y="164" width="22" height="66" rx="10" fill="#5d7283"/><ellipse cx="82" cy="230" rx="16" ry="7" fill="#5d7283"/>
+        <rect x="100" y="164" width="22" height="66" rx="10" fill="#6f8596"/><ellipse cx="114" cy="230" rx="17" ry="7" fill="#6f8596"/>
+        <path fill="none" stroke-width="2" d="M108 226 v6 M116 226 v6"/>
+      </g>
+      <g id="w-upper">
+        <g id="w-tail">
+          <path fill="#6f8596" d="M66 162 C40 170 14 152 10 118 C20 124 26 126 32 126 C24 114 24 100 30 88 C40 106 50 118 60 124 C58 110 60 100 66 92 C70 112 76 132 82 142 Z"/>
+          <path fill="#d6dee0" stroke="none" d="M12 124 C16 132 24 136 32 134 C24 128 20 120 18 112 C14 114 12 118 12 124 Z"/>
+        </g>
+        <g id="w-torso">
+          <ellipse cx="98" cy="138" rx="40" ry="48" fill="#6f8596"/>
+          <path fill="#5d7283" stroke="none" d="M66 112 C56 132 58 162 74 178 C66 160 66 132 76 112 Z"/>
+          <path fill="#d6dee0" stroke="none" d="M100 108 L106 118 L112 110 L118 122 L126 116 C132 138 128 168 112 178 C96 174 90 150 92 128 Z"/>
+          <ellipse cx="82" cy="168" rx="20" ry="16" fill="#6f8596"/>
+          <path fill="#5d7283" stroke="none" d="M66 170 C68 178 76 183 86 183 C76 180 70 176 68 168 Z"/>
+          <path id="w-scarftail" fill="#f07769" d="M100 114 L80 140 L94 146 L112 120 Z"/>
+          <path fill="#f07769" d="M88 102 C108 114 130 114 150 102 L152 116 C130 128 108 128 86 116 Z"/>
+          <path fill="none" stroke="#c95c51" stroke-width="2" d="M96 112 C110 118 128 118 144 111"/>
+        </g>
+        <g id="w-arm">
+          <path d="M118 116 C134 128 138 146 132 160" fill="none" stroke-width="20"/>
+          <path d="M118 116 C134 128 138 146 132 160" fill="none" stroke="#6f8596" stroke-width="14"/>
+          <circle cx="132" cy="163" r="8.5" fill="#6f8596"/>
+          <path fill="none" stroke-width="1.8" d="M127 170 l-1 3 M132 171.5 v3 M137 169.5 l1 3"/>
+        </g>
+        <g id="w-head">
+          <g id="w-ears">
+            <path fill="#5d7283" d="M98 54 L92 18 L122 44 Z"/><path fill="#b97c78" stroke="none" d="M101 46 L97 27 L113 42 Z"/>
+            <path fill="#6f8596" d="M118 46 L130 12 L148 48 Z"/><path fill="#c98a86" stroke="none" d="M126 40 L130 22 L140 42 Z"/>
+          </g>
+          <path fill="#6f8596" d="M92 80 L78 92 L94 92 L84 106 L100 100 L100 114 L110 102 L118 110 Z"/>
+          <g stroke-width="6" fill="#6f8596"><circle cx="122" cy="76" r="34"/><path d="M142 62 C164 60 184 68 192 80 C194 90 188 98 176 101 C160 104 146 101 136 96 Z"/><path d="M138 94 C152 102 168 104 182 100 C176 110 156 113 140 106 Z"/></g>
+          <g stroke="none"><circle cx="122" cy="76" r="34" fill="#6f8596"/><path fill="#6f8596" d="M142 62 C164 60 184 68 192 80 C194 90 188 98 176 101 C160 104 146 101 136 96 Z"/><path fill="#d6dee0" d="M138 94 C152 102 168 104 182 100 C176 110 156 113 140 106 Z"/>
+            <path fill="#5d7283" d="M100 50 C88 62 88 92 102 106 C96 90 96 64 108 50 Z"/><path fill="#5d7283" d="M152 63 C166 62 180 67 188 74 C176 70 163 69 152 70 Z"/></g>
+          <g id="w-cheek"><ellipse cx="150" cy="90" rx="13" ry="9" fill="#d6dee0" stroke-width="2.5"/></g>
+          <ellipse cx="190" cy="79" rx="7" ry="5.5" fill="#15212a"/><ellipse cx="188" cy="77" rx="2.2" ry="1.3" fill="#8fa0ad" stroke="none"/>
+          <g id="w-eye">
+            <ellipse cx="147" cy="65" rx="9" ry="10" fill="#fdf6e6" stroke-width="2.5"/>
+            <g id="w-pupil"><circle cx="150" cy="66" r="5.2" fill="#ffcb77" stroke="none"/><circle cx="151" cy="66" r="2.7" fill="#15212a" stroke="none"/><circle cx="152.6" cy="63.8" r="1.3" fill="#fff" stroke="none"/></g>
+            <g clip-path="url(#w-eyeclip)"><rect id="w-lid" class="w-lid" x="136" y="54" width="24" height="22" fill="#5d7283" stroke="none"/></g>
+          </g>
+          <path id="w-brow" fill="#15212a" stroke="none" d="M133 55 C141 46 155 47 163 53 C155 51 144 53 135 59 Z"/>
+          <path id="w-m-closed" d="M150 99 C162 103 172 103 182 100" fill="none"/>
+          <ellipse id="w-m-o" cx="193" cy="93" rx="5" ry="6" fill="#15212a" opacity="0"/>
+          <g id="w-m-grin" opacity="0"><path fill="#15212a" d="M148 97 C160 112 178 112 188 99 C176 104 162 104 148 97 Z"/><path fill="#fdf6e6" stroke-width="1.5" d="M160 103 l3 5 l3 -5 Z M174 104 l3 5 l3 -5 Z"/></g>
+          <g id="w-m-tired" opacity="0"><path fill="#e98a8a" d="M166 101 C166 115 180 118 182 103 Z"/><path fill="none" d="M150 99 C162 104 174 102 186 99"/></g>
+          <path id="w-sweat" opacity="0" fill="#bfe8ff" stroke-width="2" d="M102 60 C97 69 97 76 102 76 C107 76 107 69 102 60 Z"/>
+          <g id="w-stars" opacity="0" fill="#ffcb77" stroke-width="1.5"><path d="M100 20 l1.8 4.2 4.2 1.8 -4.2 1.8 -1.8 4.2 -1.8 -4.2 -4.2 -1.8 4.2 -1.8 Z"/><path d="M124 8 l1.8 4.2 4.2 1.8 -4.2 1.8 -1.8 4.2 -1.8 -4.2 -4.2 -1.8 4.2 -1.8 Z"/><path d="M146 22 l1.8 4.2 4.2 1.8 -4.2 1.8 -1.8 4.2 -1.8 -4.2 -4.2 -1.8 4.2 -1.8 Z"/></g>
+        </g>
+        <g id="w-intake" fill="none" stroke="#cce9e5" stroke-width="3" opacity="0"><path d="M228 68 L210 76"/><path d="M232 90 L212 90"/><path d="M228 112 L210 104"/></g>
+      </g>
+    </g>
+  </svg>
+  <svg id="gust" class="gust" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g fill="none" stroke="#d8f1ec" stroke-linecap="round"><path id="g1" pathLength="100" stroke-width="3" d="M0 40 C70 20 140 50 200 34 S270 26 300 36"/><path id="g2" pathLength="100" stroke-width="5" d="M0 62 C80 50 150 76 220 60 S280 56 300 62"/><path id="g3" pathLength="100" stroke-width="3" d="M0 84 C70 100 140 70 210 88 S270 96 300 86"/></g></svg>

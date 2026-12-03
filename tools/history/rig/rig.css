@@ -1,0 +1,12 @@
+.gameview .wolf{position:absolute;left:4%;bottom:50px;width:170px;height:170px;overflow:visible;filter:drop-shadow(0 10px 4px #0004)}
+.gameview .pig{position:absolute;right:6%;bottom:52px;width:84px;height:105px;overflow:visible;filter:drop-shadow(0 7px 5px #0004)}
+.gust{position:absolute;left:calc(4% + 136px);width:calc(42% - 136px);bottom:100px;height:110px;overflow:visible;pointer-events:none}
+.gust path{stroke-dasharray:28 200;stroke-dashoffset:28;opacity:0}
+.rig *{transform-box:view-box}
+#w-all{transform-origin:110px 236px}#w-legs{transform-origin:100px 232px}#w-upper{transform-origin:100px 170px}#w-torso{transform-origin:98px 186px;animation:wbreathe 3.2s ease-in-out infinite}#w-head{transform-origin:116px 104px}#w-ears{transform-origin:120px 48px}#w-cheek{transform-origin:146px 92px}#w-eye{transform-origin:147px 65px}#w-lid{transform-origin:147px 54px;animation:wblink 4.6s linear infinite}.w-lid{transform:scaleY(0)}#w-brow{transform-origin:148px 52px}#w-tail{transform-origin:70px 158px}#w-arm{transform-origin:118px 116px}#w-scarftail{transform-origin:106px 116px}#w-m-o{transform-origin:193px 93px}#w-sweat{transform-origin:102px 70px}#w-stars{transform-origin:122px 26px}
+@keyframes wbreathe{50%{transform:scale(1.015,1.025)}}@keyframes wblink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+.gameview .pg{display:none}.gameview[data-build=straw] #p-straw,.gameview[data-build=sticks] #p-sticks,.gameview[data-build=bricks] #p-bricks{display:inline}
+.gameview .pg-eyes{animation:pblink 5.3s linear infinite}@keyframes pblink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.house-wall{transform-origin:50% 100%}.debris{position:absolute;left:0;bottom:0;width:186px;height:150px;overflow:visible;pointer-events:none}.debris g{opacity:0}
+.house.straw{--debris:#e9cf80}.house.sticks{--debris:#a57a51}.house.bricks{--debris:#c48166}
+@media(max-width:650px){.gameview .wolf{width:120px;height:120px;left:3%}.gust{left:calc(3% + 96px);width:44px;height:70px;bottom:78px}.gameview .pig{width:62px;height:78px;right:4%}}

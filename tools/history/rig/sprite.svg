@@ -1,0 +1,5 @@
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="ico-straw" viewBox="0 0 32 32"><g stroke="#15212a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path fill="#e9cf80" d="M11 3 L21 3 L27 29 L5 29 Z"/><path fill="none" stroke-width="1.4" d="M13 5 L10 27 M16 5 V27 M19 5 L22 27"/><rect x="8" y="14" width="16" height="5" rx="1.5" fill="#c8a85d"/></g></symbol>
+  <symbol id="ico-sticks" viewBox="0 0 32 32"><g stroke="#15212a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path fill="#8a5f3c" d="M4 10 L7 7 L28 26 L25 29 Z"/><path fill="#a57a51" d="M4 25 L24 5 L27 8 L7 28 Z"/><path fill="#a57a51" d="M14 3 L17 3 L17 29 L14 29 Z"/><circle cx="25" cy="5" r="2.6" fill="#f2c94c" stroke-width="1.4"/></g></symbol>
+  <symbol id="ico-bricks" viewBox="0 0 32 32"><g stroke="#15212a" stroke-width="2" stroke-linejoin="round" fill="#c48166"><rect x="2" y="18" width="13" height="9" rx="1.5"/><rect x="17" y="18" width="13" height="9" rx="1.5"/><rect x="9.5" y="7" width="13" height="9" rx="1.5"/></g></symbol>
+</svg>

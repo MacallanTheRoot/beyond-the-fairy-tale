@@ -1,0 +1,108 @@
+# V7 QA report
+
+All results are local runs: Playwright 1.x with its bundled Chromium 159 on Linux. Nothing here was measured on the classroom smart board, and Firefox and Safari were not run.
+
+## Sources tested
+
+| Source | SHA-256 (first 16) | What it is |
+|---|---|---|
+| Release gate | `d448f37c1325633e` | V7 storybook + slice + quiz review; snapshot in `backup/round7-v7-pre-homepage/` (local) |
+| Integrated | `f3b3c6ba345d3a1d` | gate + homepage scene (`tools/patch_v7_homepage.py`) + chapters 6–7 (`tools/patch_v7_finale.py`) |
+| **Final** | `08c313413d4cd812` | integrated + one CSS fix: the **Play video** button radius (999 px → 6 px), found by the unslop audit |
+
+## Commands
+
+```bash
+node tests/regression.cjs <page> --art studio|classic   # 77 checks
+node tests/v5-flows.cjs <page> --viewport WxH            # 189 classroom flows (Studio/Classic × normal/low-perf, reduced motion, touch, keyboard)
+node tests/studio.cjs <page>                              # 82 checks (art × low-perf × reduced motion)
+node tests/v7-slice.cjs <page>                            # 30 checks: walk-on, brick exit, every cancel path
+node tests/hero-scene.cjs <page>                          # 64 checks: homepage scene
+node tests/finale.cjs <page>                              # 51 checks (offline/local build) or 8–9 checks (public build)
+node tests/atlas-playback.cjs file://$PWD/<page>          # frame-vs-clock sync per atlas
+node tests/contrast-audit.cjs <page> WxH                  # WCAG AA text contrast, every chapter
+node tests/unslop-audit.cjs <page>
+bash tools/build_dist.sh [pages|offline]
+python3 -I tests/doc-links.py
+```
+
+`<page>` is a file path (`file://`) or an HTTP URL. Raw outputs are in `tests/results-v7/` (local, not committed).
+
+## Results
+
+### Release gate source (`d448f37c`), 3 Dec 2026
+
+| Suite | 1280×720 | 1024×768 | 1920×1080 | 390×844 |
+|---|---|---|---|---|
+| Flows | 189/189 | 189/189 | 189/189 | 189/189 |
+| Contrast (failures) | 0 / 264 | 0 / 264 | 0 / 264 | 0 / 248 |
+
+Also:
+
+- regression: 77/77 in Studio, 77/77 in Classic;
+- Studio matrix: 74/74;
+- slice: 30/30;
+- atlas sync: every key pose within 0–17 ms;
+- unslop audit: clean.
+
+Release build `v7-20261203-d448f37c`: 32 assets, 2,681,529 B.
+
+| Build tested | Regression (Studio, Classic) | Flows | Slice | Studio matrix | Atlas |
+|---|---|---|---|---|---|
+| Pages copy at `/beyond-the-fairy-tale/` (HTTP) | 77/77, 77/77 | 189/189 | 30/30 | 74/74 | OK |
+| Offline copy (`file://`, network blocked) | 77/77 | 189/189 | 30/30 | – | – |
+
+The Pages server log showed 737 × `200` and 3 × `304`, with no request outside the prefix.
+
+### Final source (`08c31341`; `f3b3c6ba` where marked)
+
+| Suite | Result |
+|---|---|
+| Regression, Studio / Classic | 77/77 · 77/77 |
+| Studio matrix | 82/82 |
+| Homepage scene | 64/64 |
+| Finale (video and thank-you) | 51/51 |
+| Slice | 30/30 |
+| Flows 1280×720 | 189/189 |
+| Flows 1024×768 · 1920×1080 · 390×844 (`f3b3c6ba`) | 189/189 · 189/189 · 189/189 |
+| Contrast, 4 viewports | 0 failures (300 elements; 280 at 390×844) |
+| Atlas sync (`f3b3c6ba`) | OK |
+| Unslop audit | clean |
+
+The two sources differ only by one `border-radius` value.
+
+### Public build (`tools/build_dist.sh pages`, from a clean `git archive`, as CI builds it)
+
+The build has 36 assets, 3,004,100 B, and no video. It was served at a nested `/beyond-the-fairy-tale/` path over HTTP:
+
+| Suite | Result |
+|---|---|
+| Regression, Studio / Classic | 77/77 · 77/77 |
+| Homepage scene | 64/64 |
+| Finale, public variant | 8/8 |
+| Flows 1280×720 | 189/189 |
+| Slice | 30/30 |
+| Studio matrix | 82/82 |
+
+The server log showed 958 × `200` and 5 × `304`, with no request outside the prefix. The YouTube variant was checked with a dummy video id: nothing loads before the click, a click loads the no-cookie player, and leaving the chapter removes it (9/9).
+
+## Fixes made in this phase
+
+1. **Panic-run loop:** it kept drawing on a hidden canvas after the wolf left. Its draw loop and animation are now cancelled.
+2. **Leaving after a finished brick run:** this did not cancel the exit sequence. `cancelGameRun()` now runs on every exit from chapter 2.
+3. **Quiz answer review:** it sat under the bottom bar at 720p. It now replaces the question on demand, and the card is compact on short screens.
+4. **Flow test 180/181:** the failure was the intended walk-on, not a leak. The assertion was strengthened, not deleted: the attack timeline must be gone, and the only canvas on return must be the walk-on.
+5. **Homepage scene (requested loop):**
+   - The Studio-matrix rule "no looping decoration on title page" predated the request. It now excludes only the scene's own animations, and also checks that the scene is `live` with exactly 6 loops, or still with no loops in Low Performance, reduced motion and Classic.
+   - Two acting beats were changed after visual review. The wolf's fists frame moved to his tap reaction only, and pig 1's "surprise" is now a recoil hop, because no drawn surprise pose exists.
+6. **Chapter count 6 → 8:** regression, contrast, unslop and sections now read the count from the page. This covers the counter, the last dot and the screen-reader announcement, which was "Chapter 2 of 6".
+7. **Play video button:** the pill shape was flagged by the unslop audit and changed to a 6 px radius.
+8. **Release build:** it did not ship the homepage atlases, whose names are built in script. Fixed: `tools/build_dist.sh` now reads `file:'hero-…'`. The public build replaces the video. The offline build ships it byte for byte, checked with `cmp` and by SHA-256 in `tests/finale.cjs`.
+
+## Not verified
+
+- **Real smart board:** not tested; see the rehearsal checklist in `docs/PERFORMANCE.md`.
+- **Live GitHub Pages:** checked once after the push; see the README.
+- **Audible sound:** only that the audio is decoded, not muted and at full volume. Speakers were not tested.
+- **Other browsers:** Firefox and Safari were not run.
+- **Pending at the time of the first publication:** a clean performance remeasurement and an offline-copy rebuild of the final source. Results are added to `docs/PERFORMANCE.md` and here when finished.

@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="theme-color" content="#0f1b24"/>
+<title>Beyond the Fairy Tale · The Three Little Pigs — Studio V6</title>
+<style>
+:root{--bg:#101d27;--ink:#f9f0dc;--muted:#bac3c4;--gold:#ffcb77;--red:#f07769;--mint:#9be4c3;--line:rgba(253,239,211,.18);--card:#20313b;--glass:rgba(255,255,255,.055)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,Helvetica,sans-serif;min-height:100vh;overflow-x:hidden}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:4px}button:disabled{opacity:.35;cursor:not-allowed}::selection{background:#bd864a;color:white}
+#particles{position:fixed;inset:0;z-index:-1;opacity:.4;pointer-events:none;background-image:radial-gradient(circle at 10% 25%,rgba(244,198,113,.13),transparent 25%),radial-gradient(circle at 90% 80%,rgba(130,213,182,.12),transparent 28%),radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:auto,auto,56px 56px}
+.topbar{display:flex;justify-content:space-between;gap:14px;align-items:center;max-width:1400px;margin:auto;padding:19px 28px;border-bottom:1px solid var(--line)}.logo{font-weight:800;font-size:12px;letter-spacing:.2em;text-transform:uppercase}.logo b{color:var(--gold)}.navmeta{color:var(--muted);font-size:12px;display:flex;gap:14px;align-items:center}.tinybtn{background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:8px 13px;font-weight:700;font-size:12px}.tinybtn:hover{border-color:var(--gold)}.hero-chip{display:inline-block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:16px}.pages{max-width:1400px;margin:auto}.page{display:none;min-height:min(765px,calc(100vh - 165px));padding:clamp(24px,3.8vw,60px) 30px 18px;animation:arrive .45s ease both}.page.current{display:block}@keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}.page h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(49px,6.7vw,106px);line-height:1.02;letter-spacing:-.057em;margin:0 0 24px;font-weight:500}.page h2{font-family:Georgia,'Times New Roman',serif;font-size:clamp(34px,4vw,64px);line-height:1.05;letter-spacing:-.043em;margin:0 0 18px;font-weight:500}.page h3{font-size:22px;margin:6px 0 13px}.eyebrow{text-transform:uppercase;color:var(--gold);letter-spacing:.18em;font-size:12px;font-weight:800;margin:0 0 18px}.lede{font-size:clamp(18px,2vw,25px);line-height:1.5;color:var(--muted);max-width:710px;margin:0 0 30px}.lead-sm{color:var(--muted);font-size:16px;line-height:1.55;max-width:800px}.accent{color:var(--gold)}.mint{color:var(--mint)}.red{color:var(--red)}.primary{border:none;border-radius:11px;background:var(--gold);color:#17232b;font-weight:800;padding:16px 22px;display:inline-flex;align-items:center;gap:10px;box-shadow:0 10px 28px #060d1522;transition:transform .16s}.primary:hover:not(:disabled){transform:translateY(-2px)}.outline{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:750;border-radius:11px;padding:13px 18px}.outline:hover{background:var(--glass);border-color:var(--gold)}.two-col{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:42px}.intro{padding-top:55px}.visual-stage{position:relative;min-height:440px;background:radial-gradient(ellipse at center,rgba(254,200,107,.1),transparent 61%);display:flex;justify-content:center;align-items:center}.halo{position:absolute;border-radius:50%;border:1px solid rgba(243,212,151,.18);width:400px;height:400px}.halo.two{width:310px;height:310px}.stars{position:absolute;top:10%;left:15%;font-size:27px;color:var(--gold)}@keyframes float{50%{transform:translateY(-9px)}}.footlabel{position:absolute;right:2%;bottom:13%;color:var(--muted);font-size:13px;transform:rotate(-4deg)}
+.deck{display:flex;gap:17px;flex-wrap:wrap;margin:27px 0}.tile{border:1px solid var(--line);background:var(--glass);border-radius:18px;padding:20px;min-width:0}.tile h3{font-family:Georgia,serif;font-weight:500;font-size:25px}.tile p{color:var(--muted);line-height:1.55}.two-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.contrast-card{padding:26px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(140deg,rgba(255,255,255,.05),rgba(255,255,255,.015));min-height:300px;position:relative;overflow:hidden}.contrast-card.old{border-top:4px solid var(--red)}.contrast-card.new{border-top:4px solid var(--mint)}.contrast-card .year{font-size:11px;letter-spacing:.17em;color:var(--muted);font-weight:800;text-transform:uppercase}.contrast-card h3{font-size:28px;font-family:Georgia,serif;font-weight:500;margin:12px 0 13px}.reveal{display:none;animation:arrive .3s ease}.reveal.open{display:block}.masked{font-size:16px;line-height:1.6;color:var(--muted);min-height:97px}.reveal strong{display:block;font-size:21px;line-height:1.3;margin:17px 0 10px}.reveal p{font-size:15px;line-height:1.55;color:var(--muted)}.small-tag{display:inline-block;color:var(--gold);border:1px solid var(--line);font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;border-radius:99px}.insight{border-left:3px solid var(--gold);padding:13px 17px;background:rgba(255,202,122,.065);margin:22px 0;font-size:17px;line-height:1.5;border-radius:0 12px 12px 0}.insight b{color:var(--gold)}.sidenote{font-size:13px;color:var(--muted);line-height:1.5}.detailbox{background:#1b2a34;border:1px solid var(--line);border-radius:14px;padding:15px 18px;color:var(--ink);margin-top:19px}.detailbox summary{cursor:pointer;font-weight:700}.detailbox p{color:var(--muted);line-height:1.5;font-size:14px}
+.builder{display:grid;grid-template-columns:minmax(390px,1.2fr) minmax(350px,.8fr);gap:25px}.gameview{position:relative;background:linear-gradient(180deg,#2c4f61,#243a42 74%,#324739 75%,#1c332d);border:1px solid var(--line);border-radius:22px;min-height:400px;overflow:hidden}.gameview:before{content:'☁';color:rgba(255,255,255,.2);position:absolute;top:9%;left:20%;font-size:80px;animation:cloud 12s ease-in-out infinite alternate}@keyframes cloud{to{transform:translateX(120px)}}.sun{width:76px;height:76px;background:#f6d58e;box-shadow:0 0 50px #f5d58e70;border-radius:50%;position:absolute;top:30px;right:60px}.land{position:absolute;bottom:55px;left:0;right:0;border-top:2px solid #b4b57b88}.house{position:absolute;left:46%;bottom:57px;width:186px;height:165px;transition:transform .5s,opacity .5s;filter:drop-shadow(4px 9px 4px #0004)}.roof{height:0;width:0;border-left:107px solid transparent;border-right:107px solid transparent;border-bottom:0;border-top:89px solid #c27a4e;transform:rotate(180deg);position:absolute;top:-46px;left:-14px}.house-wall{height:125px;width:170px;background:#b9a36e;position:absolute;bottom:0;left:8px;border:7px solid #795a37;display:flex;align-items:end;justify-content:center}.door{height:76px;width:49px;background:#6f4339;border:5px solid #4b2e2a;border-bottom:0;border-radius:18px 18px 0 0}.window{position:absolute;top:28px;left:22px;width:34px;height:40px;background:#dbeace;border:5px solid #74503d}.house.straw .roof{border-top-color:#e5d07d}.house.straw .house-wall{background:repeating-linear-gradient(105deg,#e9cf80 0 9px,#c8a85d 10px 12px)}.house.sticks .roof{border-top-color:#926441}.house.sticks .house-wall{background:repeating-linear-gradient(0deg,#a57a51 0px,#a57a51 9px,#65452c 9px,#65452c 14px)}.house.bricks .roof{border-top-color:#a85c4f}.house.bricks .house-wall{background-color:#c48166;background-image:linear-gradient(90deg,transparent 48%,#703e34 49%,#703e34 51%,transparent 52%),linear-gradient(#703e34 2px,transparent 2px);background-size:43px 28px;border-color:#884d3b}.scene-caption{position:absolute;bottom:8px;left:16px;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#c7e0d9}.game-panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}.game-panel label{display:block;color:#d1d5d3;font-size:12px;letter-spacing:.1em;font-weight:800;text-transform:uppercase;margin:0 0 12px}.scenario{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:19px}.choice{padding:9px 12px;background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:12px;font-weight:700}.choice.on{color:#0f2225;background:var(--mint);border-color:var(--mint)}.material-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.material{background:#293c46;border:1px solid var(--line);border-radius:12px;padding:12px 6px;color:var(--ink);min-height:99px;text-align:center}.material .ico{font-size:27px;display:block;margin-bottom:9px}.material small{display:block;color:var(--muted);font-size:10px;margin-top:6px}.material.selected{background:#63503c;border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.status{font-size:13px;color:var(--muted);min-height:41px;margin:14px 0}.outcome{min-height:66px;margin-top:12px;font-size:15px;line-height:1.5;color:var(--ink);font-weight:600}.outcome span{font-weight:400;color:var(--muted)}
+.jury-layout{display:grid;grid-template-columns:1.4fr .8fr;gap:25px}.jury-cards{display:grid;gap:12px}.ballot{background:#20303b;border:1px solid var(--line);color:var(--ink);padding:16px;text-align:left;border-radius:15px;display:flex;align-items:center;gap:14px;transition:.18s}.ballot:hover{border-color:var(--gold);transform:translateX(3px)}.ballot .letter{width:42px;height:42px;border-radius:10px;background:#364853;display:grid;place-items:center;font-family:Georgia,serif;font-size:23px;color:var(--gold)}.ballot .details{flex:1}.ballot strong{display:block;font-size:16px}.ballot small{display:block;color:var(--muted);font-size:12px;margin-top:5px}.jury-results{background:#1e3038;border:1px solid var(--line);padding:25px;border-radius:18px}.vote-line{margin:0 0 19px}.vote-line .label{display:flex;justify-content:space-between;font-weight:800;font-size:13px;margin-bottom:8px}.barbg{height:13px;border-radius:8px;background:#0e202b;overflow:hidden}.bar{height:100%;border-radius:8px;background:var(--gold);transition:width .4s;width:0}.vote-line:nth-child(2) .bar{background:var(--mint)}.vote-line:nth-child(3) .bar{background:var(--red)}.big-number{font-family:Georgia,serif;font-size:57px;line-height:1;margin-bottom:15px}.jury-prompt{margin-top:20px;border-top:1px solid var(--line);padding-top:14px;color:#cfd6d1;line-height:1.5}
+.quiz{display:grid;grid-template-columns:minmax(320px,1.3fr) minmax(270px,.7fr);gap:27px}.quiz-card{background:#1d313b;border:1px solid var(--line);padding:27px;border-radius:20px;min-height:415px}.quiz-card h3{font-family:Georgia,serif;font-weight:500;font-size:clamp(24px,2.5vw,39px);line-height:1.16;margin:15px 0 24px}.quiz-options{display:grid;gap:10px}.quiz-option{border:1px solid var(--line);border-radius:10px;background:#2b3e48;color:var(--ink);padding:15px 17px;text-align:left;font-size:15px;line-height:1.3}.quiz-option:hover:not(:disabled){border-color:var(--gold)}.quiz-option.right{background:#275849;border-color:var(--mint)}.quiz-option.wrong{background:#5c3539;border-color:var(--red)}.quiz-option:disabled{opacity:1;cursor:default}.quiz-feedback{font-size:14px;line-height:1.5;margin-top:15px;color:var(--mint);min-height:57px}.scoreboard{border:1px solid var(--line);border-radius:20px;padding:25px;background:#253540}.scoreboard .score{font-size:55px;font-family:Georgia,serif;color:var(--gold);font-weight:700}.team-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px}.team-toggle button{padding:13px 6px;border-radius:10px;background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:800}.team-toggle button.on{border-color:var(--mint);background:#2e594d}.score-row{display:flex;justify-content:space-between;align-items:center;margin:16px 0;padding:14px 0;border-bottom:1px solid var(--line)}.subtle{color:var(--muted);font-size:13px;line-height:1.5}.takeaway-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:27px 0}.takeaway{background:rgba(255,255,255,.055);border:1px solid var(--line);border-top:3px solid var(--gold);padding:23px;border-radius:14px;min-height:220px}.takeaway:nth-child(2){border-top-color:var(--mint)}.takeaway:nth-child(3){border-top-color:var(--red)}.takeaway .num{font-size:12px;color:var(--muted);font-weight:800;letter-spacing:.1em}.takeaway strong{display:block;font-size:22px;font-family:Georgia,serif;font-weight:500;margin:13px 0}.takeaway p{line-height:1.55;font-size:14px;color:var(--muted)}.source-list{font-size:12px;color:var(--muted);line-height:1.6}.source-list a{color:var(--gold)}
+.bottombar{margin:0 auto;max-width:1400px;padding:14px 30px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--line)}.progress{display:flex;gap:9px;align-items:center}.dot{border:0;background:#65737a;width:9px;height:9px;border-radius:99px;padding:0;transition:.2s}.dot.active{background:var(--gold);width:32px}.small-controls{display:flex;gap:9px}.small-controls button{border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:9px;padding:10px 17px;font-size:13px;font-weight:700}.small-controls button:hover{border-color:var(--gold)}.host-notes{display:none;border:1px dashed #7f8a81;background:#263b3c;color:#f5f0de;border-radius:12px;padding:13px 17px;margin-top:20px;font-size:14px;line-height:1.6}.show-notes .host-notes{display:block}.host-notes:before{content:'PRESENTER CUE';display:block;color:var(--mint);font-size:10px;letter-spacing:.13em;font-weight:800;margin-bottom:6px}.micro{font-size:11px;color:#a1adb0;line-height:1.5}
+@media(max-width:950px){.page{min-height:unset}.two-col,.builder,.jury-layout,.quiz{grid-template-columns:1fr}.visual-stage{min-height:290px}.gameview{min-height:330px}.house{scale:.86;transform-origin:bottom center}.contrast-card{min-height:auto}.takeaway-grid{grid-template-columns:1fr}.jury-results{max-width:unset}}@media(max-width:650px){.topbar{padding:14px 16px}.topbar .navmeta{font-size:10px}.logo{font-size:10px}.page{padding:28px 17px}.page h1{font-size:48px}.page h2{font-size:39px}.two-cards{grid-template-columns:1fr}.contrast-card{padding:19px}.game-panel{padding:15px}.gameview{min-height:290px}.house{left:31%;scale:.66}.material-grid{gap:5px}.material{padding:9px 4px}.bottombar{padding:12px 17px}.footlabel{display:none}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
+/* === RIG CSS === Editing source. prototype/wolf-huff-prototype.html is generated from these blocks by tools/build_prototype.py */
+.gameview .wolf{position:absolute;left:4%;bottom:50px;width:170px;height:170px;overflow:visible;filter:drop-shadow(0 10px 4px #0004)}
+.gameview .pig{position:absolute;right:6%;bottom:52px;width:84px;height:105px;overflow:visible;filter:drop-shadow(0 7px 5px #0004)}
+.gust{position:absolute;left:calc(4% + 136px);width:calc(42% - 136px);bottom:100px;height:110px;overflow:visible;pointer-events:none}
+.gust path{stroke-dasharray:28 200;stroke-dashoffset:28;opacity:0}
+.rig *{transform-box:view-box}
+#w-all{transform-origin:110px 236px}#w-legs{transform-origin:100px 232px}#w-upper{transform-origin:100px 170px}#w-torso{transform-origin:98px 186px;animation:wbreathe 3.2s ease-in-out infinite}#w-head{transform-origin:116px 104px}#w-ears{transform-origin:120px 48px}#w-cheek{transform-origin:146px 92px}#w-eye{transform-origin:147px 65px}#w-lid{transform-origin:147px 54px;animation:wblink 4.6s linear infinite}.w-lid{transform:scaleY(0)}#w-brow{transform-origin:148px 52px}#w-tail{transform-origin:70px 158px}#w-arm{transform-origin:118px 116px}#w-scarftail{transform-origin:106px 116px}#w-m-o{transform-origin:193px 93px}#w-sweat{transform-origin:102px 70px}#w-stars{transform-origin:122px 26px}
+@keyframes wbreathe{50%{transform:scale(1.015,1.025)}}@keyframes wblink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+.gameview .pg{display:none}.gameview[data-build=straw] #p-straw,.gameview[data-build=sticks] #p-sticks,.gameview[data-build=bricks] #p-bricks{display:inline}
+.gameview .pg-eyes{animation:pblink 5.3s linear infinite}@keyframes pblink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.house-wall{transform-origin:50% 100%}.debris{position:absolute;left:0;bottom:0;width:186px;height:150px;overflow:visible;pointer-events:none}.debris g{opacity:0}
+.house.straw{--debris:#e9cf80}.house.sticks{--debris:#a57a51}.house.bricks{--debris:#c48166}
+@media(max-width:650px){.gameview .wolf{width:120px;height:120px;left:3%}.gust{left:calc(3% + 96px);width:44px;height:70px;bottom:78px}.gameview .pig{width:62px;height:78px;right:4%}}
+/* === end RIG CSS === */
+.intro-scene{position:absolute;left:0;right:0;bottom:8px;width:100%;height:auto;max-height:96%;filter:drop-shadow(0 12px 8px #0003);animation:float 3.4s ease-in-out infinite}
+.material .ico{display:block;width:32px;height:32px;margin:0 auto 9px}
+.gameview:before{content:'';font-size:0;width:120px;height:60px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 60'%3E%3Cpath fill='%23fff' fill-opacity='.2' d='M20 58C4 58 0 40 14 34C12 18 32 12 42 22C48 4 78 4 84 22C98 14 116 26 108 40C120 44 116 58 104 58Z'/%3E%3C/svg%3E") no-repeat center/contain}
+/* Round 2: controls, target sizes, low performance mode */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[tabindex="-1"]:focus{outline:none}
+.navmeta{flex-wrap:wrap;justify-content:flex-end}.tinybtn[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+.progress{gap:0}.dot{position:relative;width:24px;height:24px;background:transparent;border-radius:6px}.dot::after{content:'';position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:99px;background:#65737a;transform:translate(-50%,-50%);transition:width .2s,background .2s}.dot.active{width:40px;background:transparent}.dot.active::after{width:32px;background:var(--gold)}.dot:hover::after{background:var(--muted)}.dot.active:hover::after{background:var(--gold)}
+.vote-tools{display:flex;gap:8px;flex-wrap:wrap}
+.footlabel{bottom:auto;top:14%}
+@media(max-width:650px){.bottombar{flex-wrap:wrap;gap:10px}.topbar{flex-wrap:wrap}.navmeta{gap:8px}#chapterName{flex-basis:100%;text-align:right}}
+html.lowperf #particles,html.lowperf .gameview:before{display:none}
+html.lowperf *,html.lowperf *::before,html.lowperf *::after{animation:none!important;transition:none!important}
+html.lowperf .gameview .wolf,html.lowperf .gameview .pig,html.lowperf .house,html.lowperf .intro-scene{filter:none!important}
+html.lowperf .primary,html.lowperf .sun{box-shadow:none}
+
+/* === ORIGINAL AI CHARACTER ART — web-safe and offline === */
+.ai-actor{display:block;position:absolute;pointer-events:none;object-fit:contain;user-select:none;-webkit-user-drag:none;}
+.ai-actor.ai-wolf{left:0;bottom:37px;width:220px;height:220px;z-index:2;}
+.ai-actor.ai-pig{right:-3px;bottom:43px;width:146px;height:146px;z-index:4;transform:scaleX(-1);transform-origin:50% 100%;}
+.ai-art #wolfRig,.ai-art #pigRig{display:none}
+.ai-actors{display:none}
+.ai-art .ai-actors{display:contents}
+.ai-intro{display:none;position:absolute;inset:0;pointer-events:none;overflow:visible}
+.ai-art .ai-intro{display:block}
+.ai-art #introScene{display:none}
+.ai-intro img{position:absolute;bottom:6px;object-fit:contain;height:auto;max-height:94%;filter:drop-shadow(0 10px 6px #0003)}
+.ai-intro .hero-wolf{width:47%;left:-2%;bottom:4px;z-index:4}
+.ai-intro .hero-pig1{width:26%;right:32%;bottom:13px;z-index:3}
+.ai-intro .hero-pig2{width:26%;right:15%;bottom:8px;z-index:2}
+.ai-intro .hero-pig3{width:26%;right:-1%;bottom:4px;z-index:1}
+.ai-art .ai-intro .hero-wolf{animation:ai-sway 3.2s ease-in-out infinite}
+@keyframes ai-sway{50%{transform:translateY(-5px)}}
+html.lowperf .ai-intro img{filter:none!important}
+@media(max-width:950px){.ai-actor.ai-wolf{width:200px;height:200px}.ai-actor.ai-pig{width:126px;height:126px}}
+@media(max-width:650px){.ai-actor.ai-wolf{width:120px;height:120px;left:0;bottom:45px}.ai-actor.ai-pig{width:80px;height:80px;right:-2px;bottom:46px}.ai-art .gameview .house{left:29%;scale:.7}.ai-intro .hero-wolf{width:43%}.ai-intro .hero-pig1,.ai-intro .hero-pig2,.ai-intro .hero-pig3{width:25%}}
+@media(min-width:951px) and (max-width:1180px){.ai-art .gameview .house{left:41%}.ai-actor.ai-pig{width:120px;height:120px;right:-6px}}
+@media(prefers-reduced-motion:reduce){.ai-intro img{animation:none!important}}
+/* === end ORIGINAL AI CHARACTER ART === */
+
+/* V4 — illustrated studio stage; no external fonts, scripts or animation libraries */
+:root{--bg:#0c1821;--card:#1b2e38;--line:rgba(241,216,171,.22);--glass:rgba(255,246,225,.057);--gold:#f6cc88;--mint:#a5e1c6;--muted:#c4cdcd}
+body{background:radial-gradient(ellipse 1000px 620px at 80% 8%,#213c46 0%,transparent 74%),radial-gradient(ellipse 820px 500px at 0% 98%,#20373a 0%,transparent 73%),#0c1821}
+#particles{opacity:.18;background-size:auto,auto,110px 110px}
+.topbar{position:sticky;top:0;z-index:80;max-width:none;padding:13px clamp(18px,3vw,46px);background:#0c1821f5;border-bottom:1px solid #dcbb8644}
+.logo{color:#fff4dc;font-size:12px;letter-spacing:.17em;white-space:nowrap}.logo b{color:#ffd58b}
+.navmeta{gap:8px}.tinybtn{background:#ffffff08;padding:7px 11px;font-size:11px;min-height:34px}
+.tinybtn:active,.primary:active,.small-controls button:active{transform:scale(.975)}
+.page h1,.page h2,.tile h3,.contrast-card h3{font-family:Georgia,'Times New Roman',serif;text-wrap:balance}
+.page h1{color:#fff0d6;text-shadow:0 6px 36px #0007}
+.page h2{color:#fff0d6}
+.eyebrow{color:#f6c889}
+.lede{color:#d1d6cb}
+.tile,.contrast-card,.game-panel,.jury-results,.takeaway,.quiz-panel{box-shadow:0 12px 45px #07151a30}
+.tile,.contrast-card,.jury-results,.game-panel{border-color:#dac49a30}
+.primary{background:linear-gradient(135deg,#ffe19f,#f4bf69);box-shadow:0 8px 0 #a96f372b,0 10px 30px #07141a35;min-height:46px}
+.primary:hover{filter:brightness(1.065)}
+.bottombar{position:sticky;bottom:0;z-index:75;max-width:none;padding:10px clamp(18px,3vw,46px);background:#0c1821f6;border-top-color:#dcbb8635;min-height:56px}
+.small-controls button{min-height:39px}
+/* Illustrated woodland panorama */
+.ai-art .gameview{background:#304b51 url('assets/scenery/forest.svg') center center / cover no-repeat;box-shadow:inset 0 0 80px #0e242a35,0 16px 32px #08101955;isolation:isolate}
+.ai-art .gameview::before{content:'';display:block;position:absolute;inset:0;width:auto;height:auto;left:0;top:0;background:linear-gradient(90deg,#0d2b3433 0%,transparent 27%,transparent 75%,#0d2b343c 100%);animation:none}
+.ai-art .gameview::after{content:'';position:absolute;inset:auto 0 0;height:70px;pointer-events:none;z-index:5;background:linear-gradient(transparent,#112c2836)}
+.ai-art .gameview .sun,.ai-art .gameview .land{display:none}
+.ai-art .gameview .house{z-index:3;filter:drop-shadow(0 10px 5px #05171966)}
+.ai-art .gameview .roof{height:98px;width:214px;border:0;background:url('assets/scenery/bricks-roof.svg') center/contain no-repeat;top:-48px;left:-14px;transform:rotate(180deg);filter:drop-shadow(0 2px 2px #171c2344)}
+.ai-art .gameview .house-wall{height:130px;width:174px;border:0;left:6px;bottom:0;background:url('assets/scenery/bricks-wall.svg') center/100% 100% no-repeat}
+.ai-art .gameview .house-wall .door,.ai-art .gameview .house-wall .window{display:none}
+.ai-art .gameview .straw .roof{background-image:url('assets/scenery/straw-roof.svg')}
+.ai-art .gameview .sticks .roof{background-image:url('assets/scenery/sticks-roof.svg')}
+.ai-art .gameview .bricks .roof{background-image:url('assets/scenery/bricks-roof.svg')}
+.ai-art .gameview .straw .house-wall{background-image:url('assets/scenery/straw-wall.svg')}
+.ai-art .gameview .sticks .house-wall{background-image:url('assets/scenery/sticks-wall.svg')}
+.ai-art .gameview .bricks .house-wall{background-image:url('assets/scenery/bricks-wall.svg')}
+.ai-art .gameview .wolf{z-index:2}.ai-art .gameview .pig{z-index:4}
+.ai-art .ai-actor.ai-wolf,.ai-art .ai-actor.ai-pig{filter:drop-shadow(0 10px 5px #031b1d55)}
+.ai-art .scene-caption{position:absolute;z-index:8;bottom:10px;left:13px;border:1px solid #efe4c155;background:#132b2bcb;border-radius:999px;padding:7px 11px;color:#f6e4c1;font-size:10px;letter-spacing:.13em}
+/* Scene acting captions: visible to the class, not part of the historical text */
+#beatCallout{position:absolute;z-index:9;top:13px;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:94%;padding:8px 18px;border-radius:99px;border:1px solid #ffe0a777;background:#172c36e6;color:#ffe3a4;font-family:Georgia,serif;font-size:clamp(15px,1.9vw,24px);letter-spacing:.04em;font-style:italic;text-align:center;box-shadow:0 6px 24px #101b2450;pointer-events:none}
+#beatCallout:empty{display:none}
+#beatCallout.active{animation:beat-pop .3s cubic-bezier(.2,1.3,.3,1) both}
+@keyframes beat-pop{from{opacity:0;transform:translate(-50%,10px) scale(.86)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+/* Opening scene: characters staged as an ensemble, with a real world behind them */
+.ai-art .visual-stage{background:#294553 url('assets/scenery/intro-forest.svg') center / cover no-repeat;border:1px solid #f1c88545;border-radius:26px;overflow:hidden;min-height:440px;box-shadow:inset 0 0 65px #04152146,0 20px 42px #06111b5e}
+.ai-art .visual-stage .halo,.ai-art .visual-stage .stars{display:none}
+.ai-art .visual-stage::after{content:'';position:absolute;inset:auto 0 0;height:20%;background:linear-gradient(transparent,#162c2833);pointer-events:none;z-index:5}
+.ai-art .ai-intro{overflow:hidden}
+.ai-art .ai-intro img{filter:drop-shadow(0 8px 5px #08161666)}
+.ai-art .visual-stage .footlabel{z-index:10;top:auto;bottom:14px;right:18px;color:#ffe8be;border-radius:99px;padding:7px 10px;background:#122c30c7;transform:none}
+/* Versions: illustrated manuscript pages */
+.contrast-card.old{background:linear-gradient(135deg,#302d39,#20303b 75%)}
+.contrast-card.new{background:linear-gradient(135deg,#243b40,#1c3136 75%)}
+.contrast-card.old::after,.contrast-card.new::after{content:'';position:absolute;bottom:0;right:0;width:61%;height:122px;background:url('assets/scenery/archive.svg') right bottom / cover no-repeat;pointer-events:none;opacity:.27}
+.contrast-card.new::after{background-image:url('assets/scenery/retelling.svg');opacity:.35}
+.contrast-card>*{position:relative;z-index:1}
+.reveal{border-left:2px solid #eed1a45c;padding-left:13px}
+.ballot,.material,.quiz-option{transition:background .18s,border-color .18s,transform .18s}
+.ballot:hover,.material:hover:not(:disabled),.quiz-option:hover:not(:disabled){transform:translateY(-2px);border-color:#ffd58b}
+.ballot:active,.material:active,.quiz-option:active{transform:translateY(0)}
+.ballot .letter{font-size:23px;background:linear-gradient(140deg,#45606b,#223b45)}
+.material.selected{box-shadow:inset 0 0 0 1px #f5c675,0 0 22px #f6b85a1f}
+.material:disabled{filter:grayscale(.65)}
+.status{color:#e0d1b9}
+.outcome{border-radius:9px}
+.outcome:not(:empty){border-left:3px solid #f6cf88;padding:8px 10px;background:#ffffff06}
+#qFeedback:not(:empty){border-radius:9px;background:#ffffff09;padding:10px 12px}
+#qCounter,.small-tag{color:#f2d198}
+#p5 .takeaway{background:linear-gradient(145deg,#233840,#192b35)}
+#soundToggle[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+/* Tailor to 720p and interactive board. Preserve legible text rather than shrink the entire canvas. */
+@media (min-width:951px) and (max-height:800px){
+ .topbar{padding:8px 20px;min-height:49px}.tinybtn{padding:5px 9px;min-height:30px}
+ .page{padding:16px 24px 6px;min-height:unset}.page h1{font-size:clamp(45px,5.1vw,70px);margin-bottom:14px}
+ .page h2{font-size:clamp(37px,3.4vw,52px);margin-bottom:12px}
+ .eyebrow{margin-bottom:9px}.intro{padding-top:18px}
+ .lede{font-size:18px;line-height:1.43;margin-bottom:15px}.lead-sm{font-size:14px;line-height:1.35;margin:10px 0 12px}
+ .ai-art .visual-stage{min-height:335px}.visual-stage{min-height:330px}.halo{width:300px;height:300px}.halo.two{width:230px;height:230px}
+ .ai-art .gameview,.gameview{min-height:320px}.builder{gap:14px;grid-template-columns:minmax(390px,1.2fr) minmax(340px,.8fr)}
+ .game-panel{padding:14px}.game-panel label{margin-bottom:8px}.scenario{margin-bottom:11px}.choice{padding:7px 10px}
+ .material{min-height:79px;padding:7px 5px}.material .ico{width:24px;height:24px;margin-bottom:3px}
+ .status{margin:7px 0;min-height:28px;font-size:12px}.outcome{min-height:41px;margin-top:6px;font-size:13px}
+ .two-col{gap:24px}.two-cards{gap:12px}.contrast-card{min-height:240px;padding:17px}.contrast-card h3{font-size:24px;margin:7px 0}
+ .insight{padding:8px 11px;margin:11px 0;font-size:14px}.detailbox{padding:9px 14px;margin-top:9px}
+ .jury-layout{gap:16px}.jury-cards{gap:7px}.ballot{padding:9px 12px}.ballot .letter{width:34px;height:34px}
+ .jury-results{padding:14px}.vote-line{margin-bottom:11px}
+ .bottombar{padding:6px 22px;min-height:48px}.small-controls button{min-height:33px;padding:7px 13px}
+ .deck{margin:14px 0;gap:10px}.tile{padding:13px}
+}
+@media (max-width:950px){.ai-art .visual-stage{min-height:330px}.ai-art .gameview{min-height:330px}}
+@media(max-width:650px){.ai-art .visual-stage{min-height:275px}.gameview{min-height:280px}.ai-art .gameview .roof{width:214px;height:98px}.topbar{position:relative}.bottombar{position:sticky}}
+html.lowperf .ai-art .gameview,html.lowperf.ai-art .gameview{box-shadow:none!important}
+html.lowperf .ai-art .visual-stage,html.lowperf.ai-art .visual-stage{box-shadow:none!important}
+html.lowperf .ai-art .ai-intro img,html.lowperf.ai-art .ai-intro img{filter:none!important}
+html.lowperf #beatCallout,html.lowperf .scene-caption{box-shadow:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){#beatCallout.active{animation:none!important}}
+
+
+/* Keep the presenter navigation at the foot of short slides. */
+.topbar{margin:0;width:100%}
+.bottombar{margin:0;width:100%}
+html,body{min-height:100%}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.pages{flex:1;width:100%;display:flex;flex-direction:column}
+.page.current{width:100%;flex:1}
+.page.intro.current{display:flex;align-items:center}
+.page.intro.current>.two-col{width:100%}
+.bottombar{width:100%}
+@media(min-width:951px) and (max-height:800px){
+ .page.current{min-height:unset}
+ .page.intro.current{padding-top:9px;padding-bottom:9px}
+ #p3 .lead-sm{margin:7px 0 8px}
+ #p3 .ballot{padding:7px 12px}
+ #p3 .insight{margin:7px 0;padding:7px 10px}
+}
+
+/* V5 performance: illustrated frames have explicit wall-clock control and no implicit GIF loops. */
+.ai-art .ai-actors canvas.ai-canvas{display:none;object-fit:contain;image-rendering:auto;}
+.ai-art .ai-actors canvas.ai-wolf{filter:drop-shadow(0 10px 5px #031b1d55)}
+.ai-art .ai-actors canvas.ai-pig{filter:drop-shadow(0 10px 5px #031b1d55)}
+.game-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.game-actions .outline{padding:12px 14px;min-height:46px;font-size:12px}
+.game-actions .outline:disabled{opacity:.42}
+.ai-art .ai-canvas{will-change:auto}
+html.lowperf .ai-actors canvas,html.lowperf .ai-actors img{filter:none!important} /* V5.1: still pose and animation look the same (no shadow popping on swap) */
+/* V5.1: the 512 px master is framed exactly like atlas frame 0 (same height and foot line), so swapping still pose <-> animation does not pop. */
+#aiWolf[data-file="wolf-master.webp"]{transform:translate(0.7%,-4.5%) scale(.947);transform-origin:50% 100%}
+/* V5.1: reserve room for the full result sentence so the stage (and every character on it) does not grow and jump when the
+   result appears; the builder grid stretches the stage to the panel height. 3 lines in the compact layout, 4 where the panel is narrow. */
+@media (min-width:951px){.outcome{min-height:6em}}
+@media (min-width:951px) and (max-width:1100px){.outcome{min-height:7.5em}}
+@media (min-width:951px) and (max-height:800px){.outcome{min-height:4.5em}}
+@media (min-width:951px) and (max-width:1100px) and (max-height:800px){.outcome{min-height:6em}}
+@media (max-width:1080px){.game-actions .primary{padding:12px 15px}.game-actions .outline{padding:10px 12px}}
+@media (min-width:951px) and (max-height:800px){.game-actions .primary{min-height:40px;padding:10px 15px}.game-actions .outline{min-height:40px;padding:9px 12px}}
+@media(max-width:650px){.game-actions{align-items:stretch}.game-actions button{flex:1}}
+
+/* === UNSLOP LAYER ===
+   Pass made with the unslop process by Damir Sokolovsky (@heydamir, CC BY 4.0).
+   Direction. Product: a classroom presentation where a literature class tests, votes on and discusses how retellings of
+   The Three Little Pigs change its moral. Character: storybook, evidence-minded, warm. World: a night scene, lamplight and
+   the printed 1890 collection. Moments: the illustrated stage and the jury tally. Signature: book running heads for chapters.
+   Chrome is quiet (one ink ramp, hairlines, sentence case); lamplight gold is the one accent; coral/mint only mean
+   "1890 version" / "modern retelling" and the jury's series. */
+:root{--u-page:#0e1820;--u-card:#14212a;--u-raised:#1b2a34;--u-line:rgba(243,236,221,.09);--u-line2:rgba(243,236,221,.18);
+ --u-text:#f3ecdd;--u-text2:#b7bec0;--u-muted:#929da1;--u-accent:#f2c46d;--u-ease:cubic-bezier(0.22,1,0.36,1);
+ --u-ui:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--u-serif:Georgia,'Times New Roman',serif}
+/* 2 Color: one ink surface, no washes, glass, glows or coloured stripes */
+body{background:var(--u-page);font-family:var(--u-ui);color:var(--u-text)}
+#particles{display:none}
+.tile,.contrast-card,.game-panel,.jury-results,.takeaway,.quiz-card,.scoreboard,.ballot,#p5 .takeaway,.contrast-card.old,.contrast-card.new{background:var(--u-card);box-shadow:none;border:1px solid var(--u-line)}
+.contrast-card.old,.contrast-card.new,.takeaway,.takeaway:nth-child(2),.takeaway:nth-child(3){border-top:1px solid var(--u-line)}
+.contrast-card.old::after,.contrast-card.new::after{content:none}
+.contrast-card .year::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.contrast-card.old .year::before{background:var(--red)}.contrast-card.new .year::before{background:var(--mint)}
+.insight{background:transparent;border-left:2px solid var(--u-accent);border-radius:0}
+.insight b{color:var(--u-text);font-weight:600}
+.ai-art .visual-stage{border-color:var(--u-line)}
+.ai-art .gameview{box-shadow:inset 0 0 80px #0e242a35}
+.tinybtn[aria-pressed=true],#soundToggle[aria-pressed=true]{background:var(--u-raised);color:var(--u-text);border-color:var(--u-line2)}
+.choice.on{background:var(--u-raised);color:var(--u-text);border-color:var(--u-accent)}
+.material.selected{background:var(--u-raised);border-color:var(--u-accent);box-shadow:none}
+.team-toggle button.on{background:var(--u-raised);border-color:var(--u-accent);color:var(--u-text)}
+.ballot .letter{background:var(--u-raised)}
+/* 4/5 Type and copy: sentence case, no wide tracking, weights 400-600, calmer display tracking */
+.logo{font-family:var(--u-serif);font-size:17px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--u-text)}
+.logo b{color:var(--u-text);font-weight:500}
+.logo #pageNo{font-family:var(--u-ui);font-size:13px;color:var(--u-muted)!important;font-variant-numeric:tabular-nums;margin-left:4px}
+#chapterName{color:var(--u-muted)}
+.eyebrow,.hero-chip{font-family:var(--u-serif);text-transform:none;letter-spacing:0;font-size:15px;font-weight:400;color:var(--u-text2)}
+.page h1,.page h2{letter-spacing:-.025em}
+.contrast-card .year,.game-panel label,.scene-caption,.ai-art .scene-caption,.small-tag,.takeaway .num,.vote-line .label,.sidenote,.host-notes:before{text-transform:none;letter-spacing:0;font-weight:500}
+.contrast-card .year,.game-panel label{font-size:13px;color:var(--u-text2)}
+.small-tag{border:0;padding:0;border-radius:0;background:none;color:var(--u-muted);font-size:13px}
+.takeaway .num{color:var(--u-muted);font-variant-numeric:tabular-nums}
+.host-notes:before{content:'Presenter cue';font-size:12px;color:var(--u-text2)}
+.detailbox summary{font-weight:500}
+.scoreboard .score,.big-number{font-weight:500;font-variant-numeric:tabular-nums}
+#beatCallout{font-style:normal}
+/* 7 Details: radius by size, no pills on controls */
+.tinybtn,#soundToggle{border-radius:8px;font-weight:500;background:transparent;border-color:var(--u-line);color:var(--u-text2)}
+.tinybtn:hover,#soundToggle:hover{border-color:var(--u-line2);color:var(--u-text)}
+.choice{border-radius:8px;font-weight:500}
+.ai-art .scene-caption,.ai-art .visual-stage .footlabel{border-radius:6px}
+#beatCallout{border-radius:10px}
+.material,.outline,.small-controls button,.team-toggle button,.quiz-option{border-radius:10px}
+.contrast-card,.tile,.game-panel,.jury-results,.takeaway,.quiz-card,.scoreboard{border-radius:14px}
+.ballot{border-radius:12px}
+.primary{background:var(--u-accent);box-shadow:none;border-radius:10px;font-weight:600;color:#1a1408}
+.primary:hover:not(:disabled){transform:none;background:#f6d189}
+.primary:active:not(:disabled){transform:scale(.98)}
+.outline,.small-controls button,.team-toggle button{font-weight:500;background:var(--u-raised);border-color:var(--u-line)}
+.outline:hover:not(:disabled),.small-controls button:hover:not(:disabled){border-color:var(--u-line2);background:var(--u-raised)}
+/* 1/6 Spacing and layout: no stretched cards with empty bands */
+.jury-cards{align-content:start}
+.quiz{align-items:start}.quiz-card{min-height:0}
+.takeaway{min-height:0}
+/* 9 Motion: no floating title, no overshoot, no hover jumps, named transitions, one curve */
+.ai-art .ai-intro .hero-wolf,.intro-scene{animation:none}
+#beatCallout.active{animation:u-in .24s var(--u-ease) both}
+@keyframes u-in{from{opacity:0;transform:translateX(-50%) translateY(4px)}to{opacity:1;transform:translateX(-50%)}}
+.ballot:hover,.ballot:hover:not(:disabled),.material:hover:not(:disabled),.quiz-option:hover:not(:disabled){transform:none}
+.ballot,.material,.quiz-option,.choice,.tinybtn,.outline,.small-controls button,.team-toggle button,.primary{transition:background-color .15s var(--u-ease),border-color .15s var(--u-ease),color .15s var(--u-ease),transform .15s var(--u-ease)}
+.page{animation-timing-function:cubic-bezier(0.22,1,0.36,1)}
+.ballot strong{font-weight:600}.quiz-option{background:var(--u-raised);border-color:var(--u-line)}.quiz-option:hover:not(:disabled){border-color:var(--u-line2)}
+strong,b{font-weight:600}
+/* === end UNSLOP LAYER === */
+/* Studio V5.2 — presenter-board layout refinements.
+   Keep the full jury tally clear of the persistent footer at 720p,
+   and give phone controls one scrollable, touch-sized row. */
+@media (min-width:951px) and (max-height:800px){
+ #p3 .jury-results{padding:11px 14px}
+ #p3 .jury-results .big-number{font-size:44px;margin-top:7px!important;margin-bottom:5px}
+ #p3 .jury-results .sidenote{margin-bottom:9px!important}
+ #p3 .vote-line{margin-bottom:7px}
+ #p3 .vote-line .label{margin-bottom:5px}
+ #p3 .jury-prompt{margin-top:9px;padding-top:9px;font-size:13px;line-height:1.35}
+ #p3 .jury-cards{gap:6px}
+ #p3 .ballot{min-height:54px}
+}
+@media (max-width:650px){
+ .topbar{display:block;position:relative;padding:10px 14px 7px}
+ .topbar .logo{display:block;font-size:15px;line-height:1.35;white-space:nowrap}
+ .navmeta{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:8px;overflow-x:auto;
+    padding:9px 1px 4px;scrollbar-width:thin;overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch}
+ #chapterName{display:none}
+ .navmeta .tinybtn{flex:0 0 auto;min-height:42px;padding:9px 12px;white-space:nowrap;font-size:12px}
+ .bottombar{flex-wrap:nowrap;gap:8px;padding:7px 10px;min-height:56px}
+ .bottombar>div:first-child{gap:0!important}
+ #pagecount{display:none}
+ .progress .dot{width:24px;height:32px}
+ .progress .dot.active{width:32px}
+ .progress .dot.active::after{width:26px}
+ .small-controls{gap:5px}
+ .small-controls button{min-height:40px;padding:9px 9px;font-size:12px;white-space:nowrap}
+}
+
+
+/* === STUDIO V6 — CINEMATIC ACTING LAYER ===
+   Purpose: authored key poses between the existing wolf/house beats. Zero canvas work;
+   only compositor-friendly opacity/transform. Low performance and reduced motion disable it. */
+#gameview .cinematic-fx{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden;contain:paint}
+#gameview .fx-wind{position:absolute;left:18%;top:27%;width:53%;height:45%;opacity:0;transform-origin:18% 50%;will-change:transform,opacity}
+#gameview .fx-wind svg{width:100%;height:100%;display:block;overflow:visible}
+#gameview .fx-wind path{fill:none;stroke:#e6f5e2;stroke-width:3;stroke-linecap:round;opacity:.73}
+#gameview .fx-wind path:nth-child(even){stroke:#d5e5e9;stroke-width:2;opacity:.56}
+#gameview .fx-dust{position:absolute;left:51%;top:48%;width:28%;height:36%;opacity:0;transform-origin:50% 100%}
+#gameview .fx-dust svg{width:100%;height:100%;display:block}
+#gameview .fx-debris{position:absolute;left:60%;top:65%;width:0;height:0;opacity:0}
+#gameview .fx-debris i{position:absolute;width:13px;height:8px;border-radius:2px;background:var(--debris,#e3b476);border:1px solid #49392b99;opacity:0;transform:translate(0,0) rotate(0deg)}
+#gameview[data-build="sticks"] .fx-debris{--debris:#846449}
+#gameview[data-build="bricks"] .fx-debris{--debris:#a76f5d}
+#gameview .fx-debris i:nth-child(1){--x:-64px;--y:-62px;--spin:-68deg}
+#gameview .fx-debris i:nth-child(2){--x:-35px;--y:-96px;--spin:103deg}
+#gameview .fx-debris i:nth-child(3){--x:18px;--y:-91px;--spin:-122deg}
+#gameview .fx-debris i:nth-child(4){--x:67px;--y:-54px;--spin:142deg}
+#gameview .fx-debris i:nth-child(5){--x:-51px;--y:-23px;--spin:180deg}
+#gameview .fx-debris i:nth-child(6){--x:53px;--y:-28px;--spin:-92deg}
+#gameview .fx-speech{position:absolute;right:9%;top:11%;font-family:Georgia,serif;font-size:clamp(14px,1.8vw,21px);line-height:1.2;max-width:34%;padding:9px 14px;background:#f8e7bd;color:#203139;border:2px solid #4a3c2a;border-radius:16px 16px 3px 16px;opacity:0;transform:translateY(9px) scale(.92);text-align:center;box-shadow:3px 5px 0 #142b3159}
+#gameview .fx-speech:after{content:'';position:absolute;right:17px;bottom:-11px;width:15px;height:15px;background:#f8e7bd;border-right:2px solid #4a3c2a;border-bottom:2px solid #4a3c2a;transform:rotate(45deg)}
+#gameview.fx-wind-on .fx-wind{animation:fx-air .85s cubic-bezier(.15,.28,.33,1) both}
+#gameview.fx-impact .fx-dust{animation:fx-cloud .92s ease-out both}
+#gameview.fx-impact[data-build="straw"] .fx-debris i,#gameview.fx-impact[data-build="sticks"] .fx-debris i{animation:fx-shards .95s cubic-bezier(.1,.36,.36,1) both}
+#gameview.fx-impact .fx-debris{opacity:1}
+#gameview.fx-dialogue .fx-speech{animation:fx-dialogue .32s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fx-air{0%{opacity:0;transform:translate(-22%,6%) scale(.72)}22%{opacity:.88}68%{opacity:.9}100%{opacity:0;transform:translate(25%,-3%) scale(1.16)}}
+@keyframes fx-cloud{0%{opacity:0;transform:translateY(14px) scale(.45)}25%{opacity:.85}100%{opacity:0;transform:translateY(-16px) scale(1.5)}}
+@keyframes fx-shards{0%{opacity:1;transform:translate(0,0) rotate(0deg) scale(.8)}70%{opacity:.9}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--spin)) scale(.54)}}
+@keyframes fx-dialogue{to{opacity:1;transform:translateY(0) scale(1)}}
+html.lowperf #gameview .cinematic-fx{display:none!important}
+@media(prefers-reduced-motion:reduce){#gameview .cinematic-fx{display:none!important}}
+@media(max-width:650px){#gameview .fx-speech{right:5%;top:8%;font-size:13px;max-width:38%;padding:7px 9px}#gameview .fx-debris i{width:8px;height:6px}}
+/* End Studio V6 cinematic acting layer */
+
+/* V6 small classroom projector: keep the full experiment visible above the footer. */
+@media (min-width:951px) and (max-width:1100px) and (max-height:800px){
+ .page.current{padding-top:10px;padding-bottom:3px}
+ #p2 .eyebrow{margin-bottom:5px}
+ #p2 h2{margin-bottom:6px}
+ #p2 .lead-sm{margin:5px 0 8px;line-height:1.3}
+ #p2 .builder{gap:12px}
+ #p2 .game-panel{padding:11px 13px}
+ #p2 .material{min-height:70px;padding:6px 5px}
+ #p2 .scenario{margin-bottom:8px}
+ #p2 .status{margin:5px 0}
+ #p2 .outcome{min-height:5em}
+ #p2 .gameview{min-height:310px}
+}
+
+
+/* === V7 STORYBOOK LAYER ===
+   Concept: a picture book opened at night. Illustrations carry the colour; reading and activities sit on book paper.
+   Evidence (what a text says) is printed ink; interpretation (our reading) is a pencil note. Chapters move from
+   night (opening) to dawn (conclusion). Fonts: Noto Serif Display / Noto Serif / Noto Sans, OFL 1.1, bundled locally. */
+@font-face{font-family:'Storybook Display';src:url('assets/fonts/NotoSerifDisplay-Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Storybook Serif';src:url('assets/fonts/NotoSerif-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Storybook Serif';src:url('assets/fonts/NotoSerif-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Storybook Serif';src:url('assets/fonts/NotoSerif-Italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Storybook Sans';src:url('assets/fonts/NotoSans-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Storybook Sans';src:url('assets/fonts/NotoSans-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+:root{--sb-night:#13232b;--sb-page:#ece0c2;--sb-page-hi:#f4ead3;--sb-ink:#2a231b;--sb-ink2:#544a3c;--sb-ink3:#6b604f;
+ --sb-pencil:#2d5b86;--sb-lamp:#f2c46d;--sb-rubric:#a33a2c;--sb-sage:#3d7a5f;--sb-rule:rgba(42,35,27,.16);
+ --sb-display:'Storybook Display',Georgia,serif;--sb-serif:'Storybook Serif',Georgia,serif;--sb-sans:'Storybook Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+ --u-ui:var(--sb-sans);--u-serif:var(--sb-serif)}
+/* night -> dawn: one solid tone per chapter, the arc from a familiar fable to a critical reading */
+body{background-color:var(--sb-night);font-family:var(--sb-sans);transition:background-color .6s cubic-bezier(0.22,1,0.36,1)}
+body[data-ch="1"]{background-color:#182630}body[data-ch="2"]{background-color:#13262a}body[data-ch="3"]{background-color:#1b2534}
+body[data-ch="4"]{background-color:#202f3a}body[data-ch="5"]{background-color:#283a45}
+.topbar,.bottombar{background-color:transparent}
+.page h1,.page h2{font-family:var(--sb-display);font-weight:500;letter-spacing:-.01em}
+.page h1 .accent,.page h2 .accent{color:inherit}
+.eyebrow,.hero-chip,.logo{font-family:var(--sb-serif)}
+.quiz-card h3,.contrast-card h3,.takeaway strong,.big-number,.scoreboard .score,.ballot .letter{font-family:var(--sb-display)}
+/* paper surfaces: re-theme every control inside them through the variables the earlier layers already use */
+.contrast-card,.game-panel,.jury-results,.quiz-card,.scoreboard,.takeaway,#p5 .takeaway,.detailbox,.ballot,.contrast-card.old,.contrast-card.new{
+ --ink:var(--sb-ink);--muted:var(--sb-ink2);--line:var(--sb-rule);--gold:#8a5a12;--red:var(--sb-rubric);--mint:var(--sb-sage);--glass:rgba(42,35,27,.05);
+ --u-text:var(--sb-ink);--u-text2:var(--sb-ink2);--u-muted:var(--sb-ink3);--u-line:var(--sb-rule);--u-line2:rgba(42,35,27,.32);
+ --u-raised:#e2d4b2;--u-card:var(--sb-page);--u-accent:#9a6a1c;
+ background:var(--sb-page);color:var(--sb-ink);border:1px solid rgba(42,35,27,.2);border-radius:6px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px rgba(4,10,14,.32)}
+.contrast-card p,.takeaway p,.masked,.reveal p,.game-panel .status,.subtle,.sidenote,.jury-prompt,.quiz-feedback,.ballot small{font-family:var(--sb-serif)}
+.material{background:var(--sb-page-hi);border-color:var(--sb-rule);color:var(--sb-ink)}
+.material small{color:var(--sb-ink3)}
+.material:disabled{opacity:.45}
+.barbg{background:rgba(42,35,27,.12)}
+.quiz-option{background:var(--sb-page-hi);color:var(--sb-ink)}
+.quiz-option.right{background:#d6e6d8;border-color:var(--sb-sage);color:var(--sb-ink)}
+.quiz-option.wrong{background:#f0d6cf;border-color:var(--sb-rubric);color:var(--sb-ink)}
+.ballot .letter{background:var(--sb-page-hi);color:var(--sb-rubric);border:1px solid var(--sb-rule)}
+.ballot:hover{border-color:rgba(42,35,27,.4)}
+.contrast-card .primary,.game-panel .primary,.quiz-card .primary{background:var(--sb-ink);color:var(--sb-page-hi)}
+.contrast-card .primary:hover:not(:disabled),.game-panel .primary:hover:not(:disabled),.quiz-card .primary:hover:not(:disabled){background:#3d3328}
+.game-panel .outline:disabled{opacity:.45}
+.game-panel .tinybtn,.jury-results .tinybtn,.scoreboard .tinybtn{color:var(--sb-ink);border-color:rgba(42,35,27,.3);background:transparent}
+.contrast-card.old .year::before{background:var(--sb-rubric)}.contrast-card.new .year::before{background:var(--sb-sage)}
+.reveal{border-left-color:rgba(42,35,27,.25)}
+.outcome .mint,.outcome .red{font-family:var(--sb-sans)}
+/* evidence vs interpretation: interpretive prompts are pencil notes on a lighter slip of paper */
+.insight,#p3 .insight{background:var(--sb-page-hi);color:var(--sb-pencil);border:0;border-left:3px solid var(--sb-pencil);border-radius:2px 6px 6px 2px;
+ font-family:var(--sb-serif);font-style:italic;box-shadow:0 6px 16px rgba(4,10,14,.25)}
+.insight b{color:var(--sb-pencil);font-style:normal;font-family:var(--sb-sans);font-weight:600}
+#p5 .insight{font-family:var(--sb-display);font-style:normal;color:var(--sb-ink)}
+.evidence-key{font-size:13px;color:var(--u-text2);margin:10px 0 0;display:flex;gap:18px;flex-wrap:wrap}
+.evidence-key span::before{content:'';display:inline-block;width:18px;height:10px;margin-right:7px;vertical-align:-1px;border-radius:2px}
+.evidence-key .k-text::before{background:var(--sb-page);border:1px solid rgba(255,255,255,.3)}
+.evidence-key .k-note::before{background:var(--sb-page-hi);border-left:3px solid var(--sb-pencil)}
+.learning-goal{font-family:var(--sb-serif);font-size:16px;line-height:1.5;color:var(--u-text2);max-width:36rem;margin:0 0 22px}
+.learning-goal b{font-family:var(--sb-sans);font-weight:600;color:var(--u-text)}
+.closing-note{margin-top:14px}
+/* the illustrated stages keep their own light; frame them like plates in a book */
+.ai-art .visual-stage,.ai-art .gameview{border:1px solid rgba(243,234,214,.18);border-radius:8px}
+.ai-art .scene-caption,#beatCallout{font-family:var(--sb-serif)}
+.quiz-review{margin-top:16px;border-top:1px solid var(--sb-rule);padding-top:12px}
+.quiz-review h4{font-family:var(--sb-sans);font-weight:600;font-size:14px;margin:0 0 8px;color:var(--sb-ink)}
+.quiz-review ol{margin:0;padding-left:20px;font-family:var(--sb-serif);font-size:14px;line-height:1.45;color:var(--sb-ink2)}
+.quiz-review li{margin-bottom:6px}.quiz-review li b{color:var(--sb-ink);font-weight:600}
+:focus-visible{outline:3px solid var(--sb-lamp);outline-offset:3px}
+.contrast-card :focus-visible,.game-panel :focus-visible,.jury-results :focus-visible,.quiz-card :focus-visible,.scoreboard :focus-visible,.ballot:focus-visible{outline-color:var(--sb-pencil)}
+.game-panel .status,.game-panel .micro,.jury-results .jury-prompt,.quiz-card .small-tag,#qCounter{color:var(--sb-ink2)}
+.material small{color:var(--sb-ink2)}
+.logo #pageNo,#chapterName{color:#aab4b7!important}
+#gameview{transform-origin:22% 82%}
+#qCounter{display:block}.quiz-review{margin:8px 0 14px}.quiz-review ol{max-height:300px;overflow:auto;padding-right:8px}#qReviewBtn{margin-left:10px}
+/* 720p projector: keep the whole quiz card (incl. Next / review buttons) above the fixed bottom bar */
+@media (min-width:951px) and (max-height:800px){.quiz-card{padding:18px 22px}.quiz-card h3{font-size:clamp(22px,2.2vw,30px);margin:8px 0 14px}.quiz-options{gap:8px}.quiz-option{padding:11px 14px}.quiz-feedback{min-height:44px;margin-top:10px}}
+/* === end V7 STORYBOOK LAYER === */
+
+/* === V7 HOMEPAGE SCENE (Studio art only) ===
+   Sprites replace the four master <img>s in the same boxes once the hero atlases are decoded; the masters stay as the
+   fallback. Body motion is WAAPI transform/opacity (compositor); poses change only at scheduled moments. */
+.hero-air,.hero-cast{display:none}
+.ai-art .hero-air{display:block;position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-moonlight{position:absolute;inset:0;background:radial-gradient(circle at 73% 28%,rgba(255,228,161,.16),transparent 32%);opacity:.85}
+.hero-mist{position:absolute;left:-5%;right:-5%;bottom:10%;height:34%;background:linear-gradient(transparent,rgba(214,226,214,.09) 55%,transparent)}
+.ai-art .hero-cast{display:block;position:absolute;inset:0}
+.hero-actor{position:absolute;padding:0;margin:0;border:0;border-radius:0;background:none;color:inherit;aspect-ratio:1/1;height:auto;max-height:94%;pointer-events:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hero-actor::before{content:'';position:absolute;inset:12% 26% 2%;pointer-events:auto}
+.hero-actor.hero-wolf::before{inset:2% 26% 2% 18%}
+.hero-actor:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.hero-body{position:absolute;inset:0;transform-origin:50% 95%}
+.hero-sprite{position:absolute;top:0;left:50%;height:100%;aspect-ratio:1/1;translate:-50% 0;transform-origin:50% 95%;background:no-repeat 0 0;opacity:0;transition:opacity .25s ease;filter:drop-shadow(0 8px 5px #08161666)}
+.ai-intro.hero-live .hero-sprite{opacity:1}
+.ai-intro.hero-live>img{visibility:hidden}
+.hero-cast.hero-failed{display:none!important}
+html.lowperf .hero-sprite{filter:none}
+
+/* === V7 FINALE: chapter 6 (Cem Yılmaz clip) and chapter 7 (thank you) === */
+body[data-ch="6"]{background-color:#2c3d47}
+body[data-ch="7"]{background-color:#314149}
+.cem-layout{display:grid;grid-template-columns:minmax(0,560px) auto;gap:clamp(24px,5vw,72px);align-items:center;max-width:1100px}
+.cem-text{max-width:560px}
+.cem-reading{margin:18px 0 10px;padding:14px 18px;font-size:clamp(19px,2vw,24px);line-height:1.4}
+.cem-reading b{display:block;margin-bottom:4px;font-size:14px}
+.cem-note{margin:0}
+.cem-video{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.cem-frame{position:relative;height:min(66vh,640px);aspect-ratio:9/16;background:#000;border:1px solid rgba(243,234,214,.18);border-radius:8px;overflow:hidden}
+.cem-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.cem-play{position:absolute;left:50%;top:50%;translate:-50% -50%;padding:12px 20px;border:0;border-radius:6px;background:var(--sb-page-hi);color:var(--sb-ink);font:600 16px var(--sb-sans);white-space:nowrap;box-shadow:0 6px 16px rgba(4,10,14,.35)}
+.cem-play[hidden]{display:none}
+.cem-video figcaption{font-family:var(--sb-serif);font-size:14px;color:var(--u-text2)}
+.thanks-card{max-width:760px;margin:clamp(24px,9vh,96px) auto 0;padding:clamp(28px,5vw,56px);text-align:center;background:var(--sb-page);color:var(--sb-ink);border:1px solid rgba(42,35,27,.2);border-radius:6px;box-shadow:0 14px 34px rgba(4,10,14,.35)}
+.thanks-card h2{color:var(--sb-ink);margin:0 0 18px}
+.thanks-card p{font-family:var(--sb-serif);font-size:clamp(18px,1.8vw,22px);line-height:1.5;color:var(--sb-ink2);margin:0 auto;max-width:34em}
+.thanks-card .thanks-credit{margin-top:28px;font-family:var(--sb-sans);font-weight:600;color:var(--sb-ink)}
+@media(max-width:950px){.cem-layout{grid-template-columns:1fr;justify-items:center}.cem-frame{height:min(62vh,560px)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="ico-straw" viewBox="0 0 32 32"><g stroke="#15212a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path fill="#e9cf80" d="M11 3 L21 3 L27 29 L5 29 Z"/><path fill="none" stroke-width="1.4" d="M13 5 L10 27 M16 5 V27 M19 5 L22 27"/><rect x="8" y="14" width="16" height="5" rx="1.5" fill="#c8a85d"/></g></symbol>
+  <symbol id="ico-sticks" viewBox="0 0 32 32"><g stroke="#15212a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path fill="#8a5f3c" d="M4 10 L7 7 L28 26 L25 29 Z"/><path fill="#a57a51" d="M4 25 L24 5 L27 8 L7 28 Z"/><path fill="#a57a51" d="M14 3 L17 3 L17 29 L14 29 Z"/><circle cx="25" cy="5" r="2.6" fill="#f2c94c" stroke-width="1.4"/></g></symbol>
+  <symbol id="ico-bricks" viewBox="0 0 32 32"><g stroke="#15212a" stroke-width="2" stroke-linejoin="round" fill="#c48166"><rect x="2" y="18" width="13" height="9" rx="1.5"/><rect x="17" y="18" width="13" height="9" rx="1.5"/><rect x="9.5" y="7" width="13" height="9" rx="1.5"/></g></symbol>
+</svg>
+<div id="particles" aria-hidden="true"></div>
+<header class="topbar"><div class="logo">Beyond <b>the Fairy Tale</b> <span style="color:#637c85" id="pageNo">/ 01</span></div><div class="navmeta"><span id="chapterName">The invitation</span><button class="tinybtn" id="artToggle" aria-pressed="true" title="Switch between your original AI artwork and the lightweight built-in SVG drawings">Art: STUDIO</button><button class="tinybtn" id="perfToggle" aria-pressed="false" title="Turns off decorative motion, shadows and background effects for slower displays. Story animations and the game keep working.">Low performance: OFF</button><button class="tinybtn" id="soundToggle" aria-pressed="false" title="Optional short sound effects; off by default">Sound: OFF</button><button class="tinybtn" id="fsToggle" aria-pressed="false" title="Full screen (F key)">Full screen</button><button class="tinybtn" id="noteToggle" title="Reveal short speaking cues; hide for audience">Presenter cues: OFF</button></div></header><div id="announcer" class="sr-only" aria-live="polite"></div>
+<main class="pages">
+<section class="page current intro" data-chapter="The invitation" id="p0">
+  <div class="two-col"><div><div class="hero-chip">An interactive literature experience</div><h1>Three pigs.<br>Two endings.<br><span class="accent">One big question.</span></h1><p class="lede">Is this really just a story about hard work — or does the way we tell it change what children learn?</p><p class="learning-goal"><b>Learning goal</b><br>Explain how a storyteller's choices about danger, punishment and rescue change the moral a reader takes from the tale, and tell what a text says apart from how we interpret it.</p><button class="primary" onclick="go(1)">Enter the story <span aria-hidden="true">→</span></button><p class="micro" style="margin-top:18px">Based on the English folktale collected by Joseph Jacobs (1890). Presented by Hamza Efe Şahinbaş.</p></div><div class="visual-stage"><div class="halo" aria-hidden="true"></div><div class="halo two" aria-hidden="true"></div><div class="stars" aria-hidden="true">✦ · ✧</div><svg class="intro-scene" id="introScene" viewBox="0 0 520 340" aria-hidden="true" focusable="false"></svg><div class="hero-air" aria-hidden="true"><div class="hero-moonlight"></div><div class="hero-mist"></div></div><div class="ai-intro"><img class="hero-wolf" data-src="assets/ai/wolf-master.webp" alt="" aria-hidden="true"><img class="hero-pig1" data-src="assets/ai/straw-master.webp" alt="" aria-hidden="true"><img class="hero-pig2" data-src="assets/ai/sticks-master.webp" alt="" aria-hidden="true"><img class="hero-pig3" data-src="assets/ai/bricks-master.webp" alt="" aria-hidden="true"><div class="hero-cast" id="heroCast" role="group" aria-label="The characters. Press one for a short reaction."><button type="button" class="hero-actor hero-wolf" data-actor="wolf" aria-label="Wolf"><span class="hero-body"><span class="hero-sprite"></span></span></button><button type="button" class="hero-actor hero-pig1" data-actor="pig1" aria-label="First pig, the straw house"><span class="hero-body"><span class="hero-sprite"></span></span></button><button type="button" class="hero-actor hero-pig2" data-actor="pig2" aria-label="Second pig, the stick house"><span class="hero-body"><span class="hero-sprite"></span></span></button><button type="button" class="hero-actor hero-pig3" data-actor="pig3" aria-label="Third pig, the brick house"><span class="hero-body"><span class="hero-sprite"></span></span></button></div></div><div class="footlabel">Which one survives?</div></div></div>
+  <aside class="host-notes">Opening (20 sec): “Most of us know this tale. But how many of us know its original ending? Today, you will make decisions, test a house, and decide what this story actually teaches.” Do not read from the screen.</aside>
+</section>
+<section class="page" data-chapter="The hidden endings" id="p1">
+  <p class="eyebrow">Chapter 1: A surprise from 1890</p><h2>The ending you remember<br>might <span class="accent">not be the original.</span></h2><p class="lead-sm">Ask the class: <strong>“Do the first two pigs survive?”</strong> Then reveal each version.</p>
+  <div class="two-cards">
+   <article class="contrast-card old"><div class="year">Joseph Jacobs · 1890 collection</div><h3>The older version</h3><div class="masked" id="oldmask">What happens to the first two pigs — and to the wolf?</div><button class="outline" id="revealOld" onclick="toggleReveal('old')">Reveal the ending</button><div class="reveal" id="oldreveal"><strong class="red">The wolf eats the first two pigs.</strong><p>Later, the third pig outsmarts the wolf several times. When the wolf enters through the chimney, the pig boils and eats him.</p></div></article>
+   <article class="contrast-card new"><div class="year">A softened modern retelling · one example</div><h3>A familiar ending</h3><div class="masked" id="newmask">Do the pigs get a second chance?</div><button class="outline" id="revealNew" onclick="toggleReveal('new')">Reveal the ending</button><div class="reveal" id="newreveal"><strong class="mint">All three pigs survive.</strong><p>In this modern adaptation, the first two escape to the brick house. The wolf falls into hot water, escapes, and never returns.</p></div></article>
+  </div>
+  <div class="insight"><b>Literary question:</b> When storytellers change the consequences, do they also change the lesson? The older version emphasizes dangerous consequences and cunning; a softer version can emphasize safety and cooperation.</div>
+  <p class="evidence-key" aria-label="How to read this page"><span class="k-text">Printed page: what each version says</span><span class="k-note">Pencil note: our interpretation</span></p><details class="detailbox"><summary>One more surprise: the third pig wins with more than bricks</summary><p>In the 1890 Jacobs telling, the wolf tempts the third pig with turnips, apples, and a visit to a fair. The pig repeatedly outwits him before the chimney scene. Many shortened retellings omit these episodes.</p></details>
+  <aside class="host-notes">45–75 sec: Ask for a show of hands, reveal the old ending, then the newer one. Say: “Adaptations are choices. Removing violence changes the emotional and moral experience of the reader.” The old collection is not the first-ever version; avoid calling Jacobs the tale's creator.</aside>
+</section>
+<section class="page" data-chapter="Build a house" id="p2">
+  <p class="eyebrow">Chapter 2: Interactive experiment</p><h2>Now <span class="accent">you</span> are the pig.</h2><p class="lead-sm">Pick your circumstances and material. Then see what the wolf does. This is a <strong>storytelling thought experiment</strong>, not a real engineering simulation. (Jacobs calls the second material <i>furze</i>; sticks is a modern simplification.)</p>
+  <div class="builder"><div class="gameview" id="gameview" data-build="bricks" role="img" aria-label="A cartoon wolf faces the selected house while a pig waits nearby"><div class="sun"></div><div class="land"></div><div id="beatCallout" aria-hidden="true"></div><div class="cinematic-fx" id="cinematicFX" aria-hidden="true"><div class="fx-wind"><svg viewBox="0 0 420 150" preserveAspectRatio="none"><path d="M8 35 Q95 4 178 35 T400 35"/><path d="M25 61 Q115 40 197 61 T420 61"/><path d="M2 97 Q100 67 197 97 T411 98"/><path d="M59 122 Q135 105 221 124 T376 126"/><path d="M101 12 Q175 -5 250 12"/><path d="M122 145 Q187 129 273 146"/></svg></div><div class="fx-dust"><svg viewBox="0 0 240 150"><g fill="#e5d1ac" fill-opacity=".76"><ellipse cx="51" cy="108" rx="40" ry="22"/><ellipse cx="95" cy="75" rx="48" ry="34"/><ellipse cx="144" cy="81" rx="52" ry="30"/><ellipse cx="188" cy="113" rx="44" ry="23"/></g><g fill="#f1e5d0" fill-opacity=".43"><ellipse cx="116" cy="87" rx="62" ry="32"/></g></svg></div><div class="fx-debris"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="fx-speech" id="fxSpeech"></div></div>  <!-- === WOLF RIG === -->
+  <svg id="wolfRig" class="wolf rig" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+    <defs><clipPath id="w-eyeclip"><ellipse cx="147" cy="65" rx="9" ry="10"/></clipPath></defs>
+    <g id="w-all" stroke="#15212a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <g id="w-legs">
+        <rect x="70" y="164" width="22" height="66" rx="10" fill="#5d7283"/><ellipse cx="82" cy="230" rx="16" ry="7" fill="#5d7283"/>
+        <rect x="100" y="164" width="22" height="66" rx="10" fill="#6f8596"/><ellipse cx="114" cy="230" rx="17" ry="7" fill="#6f8596"/>
+        <path fill="none" stroke-width="2" d="M108 226 v6 M116 226 v6"/>
+      </g>
+      <g id="w-upper">
+        <g id="w-tail">
+          <path fill="#6f8596" d="M66 162 C40 170 14 152 10 118 C20 124 26 126 32 126 C24 114 24 100 30 88 C40 106 50 118 60 124 C58 110 60 100 66 92 C70 112 76 132 82 142 Z"/>
+          <path fill="#d6dee0" stroke="none" d="M12 124 C16 132 24 136 32 134 C24 128 20 120 18 112 C14 114 12 118 12 124 Z"/>
+        </g>
+        <g id="w-torso">
+          <ellipse cx="98" cy="138" rx="40" ry="48" fill="#6f8596"/>
+          <path fill="#5d7283" stroke="none" d="M66 112 C56 132 58 162 74 178 C66 160 66 132 76 112 Z"/>
+          <path fill="#d6dee0" stroke="none" d="M100 108 L106 118 L112 110 L118 122 L126 116 C132 138 128 168 112 178 C96 174 90 150 92 128 Z"/>
+          <ellipse cx="82" cy="168" rx="20" ry="16" fill="#6f8596"/>
+          <path fill="#5d7283" stroke="none" d="M66 170 C68 178 76 183 86 183 C76 180 70 176 68 168 Z"/>
+          <path id="w-scarftail" fill="#f07769" d="M100 114 L80 140 L94 146 L112 120 Z"/>
+          <path fill="#f07769" d="M88 102 C108 114 130 114 150 102 L152 116 C130 128 108 128 86 116 Z"/>
+          <path fill="none" stroke="#c95c51" stroke-width="2" d="M96 112 C110 118 128 118 144 111"/>
+        </g>
+        <g id="w-arm">
+          <path d="M118 116 C134 128 138 146 132 160" fill="none" stroke-width="20"/>
+          <path d="M118 116 C134 128 138 146 132 160" fill="none" stroke="#6f8596" stroke-width="14"/>
+          <circle cx="132" cy="163" r="8.5" fill="#6f8596"/>
+          <path fill="none" stroke-width="1.8" d="M127 170 l-1 3 M132 171.5 v3 M137 169.5 l1 3"/>
+        </g>
+        <g id="w-head">
+          <g id="w-ears">
+            <path fill="#5d7283" d="M98 54 L92 18 L122 44 Z"/><path fill="#b97c78" stroke="none" d="M101 46 L97 27 L113 42 Z"/>
+            <path fill="#6f8596" d="M118 46 L130 12 L148 48 Z"/><path fill="#c98a86" stroke="none" d="M126 40 L130 22 L140 42 Z"/>
+          </g>
+          <path fill="#6f8596" d="M92 80 L78 92 L94 92 L84 106 L100 100 L100 114 L110 102 L118 110 Z"/>
+          <g stroke-width="6" fill="#6f8596"><circle cx="122" cy="76" r="34"/><path d="M142 62 C164 60 184 68 192 80 C194 90 188 98 176 101 C160 104 146 101 136 96 Z"/><path d="M138 94 C152 102 168 104 182 100 C176 110 156 113 140 106 Z"/></g>
+          <g stroke="none"><circle cx="122" cy="76" r="34" fill="#6f8596"/><path fill="#6f8596" d="M142 62 C164 60 184 68 192 80 C194 90 188 98 176 101 C160 104 146 101 136 96 Z"/><path fill="#d6dee0" d="M138 94 C152 102 168 104 182 100 C176 110 156 113 140 106 Z"/>
+            <path fill="#5d7283" d="M100 50 C88 62 88 92 102 106 C96 90 96 64 108 50 Z"/><path fill="#5d7283" d="M152 63 C166 62 180 67 188 74 C176 70 163 69 152 70 Z"/></g>
+          <g id="w-cheek"><ellipse cx="150" cy="90" rx="13" ry="9" fill="#d6dee0" stroke-width="2.5"/></g>
+          <ellipse cx="190" cy="79" rx="7" ry="5.5" fill="#15212a"/><ellipse cx="188" cy="77" rx="2.2" ry="1.3" fill="#8fa0ad" stroke="none"/>
+          <g id="w-eye">
+            <ellipse cx="147" cy="65" rx="9" ry="10" fill="#fdf6e6" stroke-width="2.5"/>
+            <g id="w-pupil"><circle cx="150" cy="66" r="5.2" fill="#ffcb77" stroke="none"/><circle cx="151" cy="66" r="2.7" fill="#15212a" stroke="none"/><circle cx="152.6" cy="63.8" r="1.3" fill="#fff" stroke="none"/></g>
+            <g clip-path="url(#w-eyeclip)"><rect id="w-lid" class="w-lid" x="136" y="54" width="24" height="22" fill="#5d7283" stroke="none"/></g>
+          </g>
+          <path id="w-brow" fill="#15212a" stroke="none" d="M133 55 C141 46 155 47 163 53 C155 51 144 53 135 59 Z"/>
+          <path id="w-m-closed" d="M150 99 C162 103 172 103 182 100" fill="none"/>
+          <ellipse id="w-m-o" cx="193" cy="93" rx="5" ry="6" fill="#15212a" opacity="0"/>
+          <g id="w-m-grin" opacity="0"><path fill="#15212a" d="M148 97 C160 112 178 112 188 99 C176 104 162 104 148 97 Z"/><path fill="#fdf6e6" stroke-width="1.5" d="M160 103 l3 5 l3 -5 Z M174 104 l3 5 l3 -5 Z"/></g>
+          <g id="w-m-tired" opacity="0"><path fill="#e98a8a" d="M166 101 C166 115 180 118 182 103 Z"/><path fill="none" d="M150 99 C162 104 174 102 186 99"/></g>
+          <path id="w-sweat" opacity="0" fill="#bfe8ff" stroke-width="2" d="M102 60 C97 69 97 76 102 76 C107 76 107 69 102 60 Z"/>
+          <g id="w-stars" opacity="0" fill="#ffcb77" stroke-width="1.5"><path d="M100 20 l1.8 4.2 4.2 1.8 -4.2 1.8 -1.8 4.2 -1.8 -4.2 -4.2 -1.8 4.2 -1.8 Z"/><path d="M124 8 l1.8 4.2 4.2 1.8 -4.2 1.8 -1.8 4.2 -1.8 -4.2 -4.2 -1.8 4.2 -1.8 Z"/><path d="M146 22 l1.8 4.2 4.2 1.8 -4.2 1.8 -1.8 4.2 -1.8 -4.2 -4.2 -1.8 4.2 -1.8 Z"/></g>
+        </g>
+        <g id="w-intake" fill="none" stroke="#cce9e5" stroke-width="3" opacity="0"><path d="M228 68 L210 76"/><path d="M232 90 L212 90"/><path d="M228 112 L210 104"/></g>
+      </g>
+    </g>
+  </svg>
+  <svg id="gust" class="gust" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g fill="none" stroke="#d8f1ec" stroke-linecap="round"><path id="g1" pathLength="100" stroke-width="3" d="M0 40 C70 20 140 50 200 34 S270 26 300 36"/><path id="g2" pathLength="100" stroke-width="5" d="M0 62 C80 50 150 76 220 60 S280 56 300 62"/><path id="g3" pathLength="100" stroke-width="3" d="M0 84 C70 100 140 70 210 88 S270 96 300 86"/></g></svg>
+<!-- === end WOLF RIG === --><div id="house" class="house bricks" aria-hidden="true"><div class="roof"></div><div class="house-wall"><div class="window"></div><div class="door"></div></div><svg class="debris rig" viewBox="0 0 186 150" aria-hidden="true" focusable="false"><g stroke="#15212a" stroke-width="1.5" style="fill:var(--debris)"><g style="transform-origin:40px 70px"><rect x="32" y="68" width="16" height="4" rx="2"/></g><g style="transform-origin:90px 50px"><rect x="82" y="48" width="16" height="4" rx="2"/></g><g style="transform-origin:140px 70px"><rect x="132" y="68" width="16" height="4" rx="2"/></g><g style="transform-origin:60px 110px"><rect x="52" y="108" width="16" height="4" rx="2"/></g><g style="transform-origin:120px 100px"><rect x="112" y="98" width="16" height="4" rx="2"/></g><g style="transform-origin:100px 30px"><rect x="92" y="28" width="16" height="4" rx="2"/></g><g style="transform-origin:30px 120px"><rect x="22" y="118" width="16" height="4" rx="2"/></g><g style="transform-origin:160px 110px"><rect x="152" y="108" width="16" height="4" rx="2"/></g></g></svg></div>  <!-- === PIG RIG === -->
+  <svg id="pigRig" class="pig rig" viewBox="0 0 120 150" aria-hidden="true" focusable="false">
+    <g stroke="#15212a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Straw pig: smallest and roundest; floppy ears; straw sprig; gold kerchief -->
+      <g id="p-straw" class="pg" style="transform-origin:58px 146px">
+        <path fill="none" stroke-width="2.5" d="M86 112 c10 -4 12 8 4 8 c-6 0 -4 -8 4 -10"/>
+        <rect x="44" y="120" width="12" height="24" rx="6" fill="#e39a92"/><rect x="60" y="120" width="12" height="24" rx="6" fill="#f4b3a8"/>
+        <ellipse cx="50" cy="144" rx="7" ry="3" fill="#6b4a45" stroke-width="2"/><ellipse cx="66" cy="144" rx="7" ry="3" fill="#6b4a45" stroke-width="2"/>
+        <ellipse cx="60" cy="110" rx="27" ry="24" fill="#f4b3a8"/>
+        <ellipse cx="54" cy="114" rx="15" ry="15" fill="#f9cfc6" stroke="none"/>
+        <path fill="#ffcb77" d="M36 88 C48 97 66 97 80 88 L76 99 C64 105 52 105 40 99 Z"/><path fill="#e8ac4c" d="M50 100 L57 113 L64 100 Z"/>
+        <path fill="none" stroke="#d9b45a" stroke-width="2.5" d="M70 42 L84 22 M73 43 L90 30 M70 45 L88 40"/>
+        <path fill="#e9877e" d="M60 42 C64 28 76 26 78 34 C74 40 70 44 64 48 Z"/>
+        <circle cx="52" cy="66" r="26" fill="#f4b3a8"/>
+        <path fill="#f08f86" d="M36 48 C26 36 32 24 44 28 C46 36 44 44 40 50 Z"/>
+        <ellipse cx="28" cy="72" rx="11" ry="9" fill="#f08f86"/>
+        <ellipse cx="24" cy="71" rx="1.7" ry="2.8" fill="#15212a" stroke="none"/><ellipse cx="31" cy="71" rx="1.7" ry="2.8" fill="#15212a" stroke="none"/>
+        <g fill="#c9786f" stroke="none"><circle cx="38" cy="77" r="1.1"/><circle cx="42" cy="80" r="1.1"/><circle cx="37" cy="81" r="1.1"/></g>
+        <circle cx="48" cy="79" r="5" fill="#f08f86" stroke="none" opacity=".6"/>
+        <g class="pg-eyes" style="transform-origin:50px 59px"><ellipse cx="42" cy="60" rx="5" ry="6" fill="#fdf6e6" stroke-width="2"/><circle cx="40.6" cy="61" r="2.8" fill="#15212a" stroke="none"/><circle cx="41.6" cy="59.6" r="1" fill="#fff" stroke="none"/><ellipse cx="58" cy="57" rx="4" ry="5.5" fill="#fdf6e6" stroke-width="2"/><circle cx="56.8" cy="58" r="2.4" fill="#15212a" stroke="none"/></g>
+        <path class="pg-brow" fill="none" stroke-width="2.5" d="M37 51 q5 -3 10 0 M53 48 q4 -3 9 0"/>
+        <path class="pg-m-smile" fill="none" stroke-width="2.5" d="M30 86 q7 5 14 0"/>
+        <ellipse class="pg-m-o" cx="37" cy="87" rx="3.2" ry="4" fill="#7a2f35" stroke-width="2" opacity="0"/>
+        <path class="pg-m-cheer" d="M28 84 q9 13 18 0 Z" fill="#7a2f35" stroke-width="2" opacity="0"/>
+        <g class="pg-arm" style="transform-origin:44px 100px"><path fill="none" stroke-width="11" d="M44 100 C38 108 35 116 36 122"/><path fill="none" stroke="#f4b3a8" stroke-width="6" d="M44 100 C38 108 35 116 36 122"/><circle cx="36" cy="124" r="5.5" fill="#f4b3a8"/></g>
+      </g>
+      <!-- Furze pig: tallest and leanest; upright ears; gorse (furze) sprig; mint scarf -->
+      <g id="p-sticks" class="pg" style="transform-origin:58px 146px">
+        <path fill="none" stroke-width="2.5" d="M78 104 c10 -4 12 8 4 8 c-6 0 -4 -8 4 -10"/>
+        <rect x="46" y="110" width="10" height="34" rx="5" fill="#e39a92"/><rect x="60" y="110" width="10" height="34" rx="5" fill="#f4b3a8"/>
+        <ellipse cx="51" cy="144" rx="6.5" ry="3" fill="#6b4a45" stroke-width="2"/><ellipse cx="65" cy="144" rx="6.5" ry="3" fill="#6b4a45" stroke-width="2"/>
+        <ellipse cx="60" cy="96" rx="19" ry="24" fill="#f4b3a8"/>
+        <ellipse cx="55" cy="100" rx="10" ry="15" fill="#f9cfc6" stroke="none"/>
+        <path fill="#9be4c3" d="M46 82 L40 114 L50 112 L56 84 Z"/>
+        <path fill="#9be4c3" d="M38 70 C50 78 66 78 76 70 L74 81 C62 88 50 88 40 81 Z"/>
+        <path fill="none" stroke="#4e7a43" stroke-width="2.5" d="M70 78 L84 58"/><path fill="none" stroke="#4e7a43" stroke-width="1.6" d="M75 71 l5 1 M79 65 l5 0 M73 74 l-1 -5 M78 67 l-2 -4"/>
+        <g fill="#f2c94c" stroke-width="1.2"><circle cx="84" cy="56" r="3.2"/><circle cx="80.5" cy="61" r="2.6"/><circle cx="86.5" cy="62" r="2.4"/></g>
+        <path fill="#e9877e" d="M60 28 L70 4 L72 32 Z"/>
+        <ellipse cx="52" cy="48" rx="21" ry="24" fill="#f4b3a8"/>
+        <path fill="#f08f86" d="M38 32 L34 6 L52 26 Z"/>
+        <ellipse cx="31" cy="56" rx="10" ry="8" fill="#f08f86"/>
+        <ellipse cx="27.5" cy="55" rx="1.6" ry="2.6" fill="#15212a" stroke="none"/><ellipse cx="34" cy="55" rx="1.6" ry="2.6" fill="#15212a" stroke="none"/>
+        <circle cx="48" cy="58" r="4.5" fill="#f08f86" stroke="none" opacity=".6"/>
+        <g class="pg-eyes" style="transform-origin:50px 43px"><ellipse cx="42" cy="44" rx="4.5" ry="5.5" fill="#fdf6e6" stroke-width="2"/><circle cx="40.8" cy="45" r="2.5" fill="#15212a" stroke="none"/><circle cx="41.7" cy="43.6" r=".9" fill="#fff" stroke="none"/><ellipse cx="57" cy="42" rx="3.8" ry="5" fill="#fdf6e6" stroke-width="2"/><circle cx="56" cy="43" r="2.2" fill="#15212a" stroke="none"/></g>
+        <path class="pg-brow" fill="none" stroke-width="2.5" d="M37 35 q5 -3 10 0 M52 33 q4 -3 9 1"/>
+        <path class="pg-m-smile" fill="none" stroke-width="2.5" d="M33 69 q7 4 13 -1"/>
+        <ellipse class="pg-m-o" cx="39" cy="71" rx="3" ry="3.8" fill="#7a2f35" stroke-width="2" opacity="0"/>
+        <path class="pg-m-cheer" d="M31 68 q8 12 16 0 Z" fill="#7a2f35" stroke-width="2" opacity="0"/>
+        <g class="pg-arm" style="transform-origin:46px 84px"><path fill="none" stroke-width="10" d="M46 84 C40 96 36 106 38 116"/><path fill="none" stroke="#f4b3a8" stroke-width="5" d="M46 84 C40 96 36 106 38 116"/><circle cx="38" cy="119" r="5" fill="#f4b3a8"/></g>
+      </g>
+      <!-- Brick pig: stockiest; small rounded ears; trowel; slate-blue kerchief -->
+      <g id="p-bricks" class="pg" style="transform-origin:58px 146px">
+        <path fill="none" stroke-width="2.5" d="M96 110 c10 -4 12 8 4 8 c-6 0 -4 -8 4 -10"/>
+        <rect x="34" y="118" width="17" height="26" rx="7" fill="#e39a92"/><rect x="58" y="118" width="17" height="26" rx="7" fill="#f4b3a8"/>
+        <ellipse cx="42.5" cy="144" rx="9" ry="3" fill="#6b4a45" stroke-width="2"/><ellipse cx="66.5" cy="144" rx="9" ry="3" fill="#6b4a45" stroke-width="2"/>
+        <rect x="24" y="76" width="72" height="56" rx="26" fill="#f4b3a8"/>
+        <ellipse cx="54" cy="106" rx="20" ry="18" fill="#f9cfc6" stroke="none"/>
+        <path fill="#86a8e7" d="M28 78 C44 88 70 88 88 78 L84 90 C70 98 46 98 32 90 Z"/><path fill="#6c8fd0" d="M52 94 L58 106 L64 94 Z"/>
+        <path fill="#e9877e" d="M60 32 C64 22 74 24 72 34 Z"/>
+        <ellipse cx="50" cy="56" rx="28" ry="25" fill="#f4b3a8"/>
+        <path fill="#f08f86" d="M32 38 C26 28 34 22 42 30 Z"/>
+        <ellipse cx="24" cy="62" rx="13" ry="10" fill="#f08f86"/>
+        <ellipse cx="19.5" cy="61" rx="1.9" ry="3" fill="#15212a" stroke="none"/><ellipse cx="27.5" cy="61" rx="1.9" ry="3" fill="#15212a" stroke="none"/>
+        <circle cx="46" cy="67" r="5" fill="#f08f86" stroke="none" opacity=".6"/>
+        <g class="pg-eyes" style="transform-origin:48px 49px"><ellipse cx="40" cy="50" rx="4" ry="4.8" fill="#fdf6e6" stroke-width="2"/><circle cx="39" cy="51" r="2.3" fill="#15212a" stroke="none"/><circle cx="39.8" cy="49.8" r=".9" fill="#fff" stroke="none"/><ellipse cx="57" cy="48" rx="3.5" ry="4.4" fill="#fdf6e6" stroke-width="2"/><circle cx="56" cy="49" r="2" fill="#15212a" stroke="none"/></g>
+        <path class="pg-brow" fill="none" stroke-width="3" d="M34 42 l10 -1 M52 40 l9 0"/>
+        <path class="pg-m-smile" fill="none" stroke-width="2.5" d="M26 78 q8 5 16 0"/>
+        <ellipse class="pg-m-o" cx="34" cy="80" rx="3.2" ry="4" fill="#7a2f35" stroke-width="2" opacity="0"/>
+        <path class="pg-m-cheer" d="M24 77 q10 13 20 0 Z" fill="#7a2f35" stroke-width="2" opacity="0"/>
+        <g class="pg-arm" style="transform-origin:40px 94px"><path fill="none" stroke-width="12" d="M40 94 C34 102 30 110 30 116"/><path fill="none" stroke="#f4b3a8" stroke-width="7" d="M40 94 C34 102 30 110 30 116"/>
+          <path fill="none" stroke-width="7" d="M30 123 L28 132"/><path fill="none" stroke="#8a5a3c" stroke-width="3.5" d="M30 123 L28 132"/><path fill="#b8c4c9" stroke-width="2" d="M19 132 L37 132 L28 147 Z"/><circle cx="30" cy="119" r="6" fill="#f4b3a8"/></g>
+      </g>
+    </g>
+  </svg>
+<!-- === end PIG RIG === --><div class="ai-actors" aria-hidden="true"><img id="aiWolf" class="ai-actor ai-wolf" alt="" decoding="async"><canvas id="aiWolfCanvas" class="ai-actor ai-wolf ai-canvas" width="256" height="256"></canvas><img id="aiPig" class="ai-actor ai-pig" alt="" decoding="async"><canvas id="aiPigCanvas" class="ai-actor ai-pig ai-canvas" width="256" height="256"></canvas></div><div class="scene-caption">Wolf-proof challenge</div></div>
+   <div class="game-panel"><label>1 · Your circumstances</label><div class="scenario"><button class="choice on" data-sc="plenty" onclick="setScenario('plenty')">Enough resources</button><button class="choice" data-sc="limited" onclick="setScenario('limited')">Tight budget</button><button class="choice" data-sc="emergency" onclick="setScenario('emergency')">One-day emergency</button></div><label>2 · Choose a material</label><div class="material-grid"><button class="material" data-mat="straw" onclick="setMaterial('straw')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-straw"/></svg><b>Straw</b><small>1 coin / 1 day</small></button><button class="material" data-mat="sticks" onclick="setMaterial('sticks')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-sticks"/></svg><b>Sticks</b><small>2 coins / 2 days</small></button><button class="material selected" data-mat="bricks" onclick="setMaterial('bricks')"><svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-bricks"/></svg><b>Bricks</b><small>4 coins / 4 days</small></button></div><div class="status" id="buildStatus" aria-live="polite">You have 5 coins and 5 days. Your brick house is affordable.</div><div class="game-actions"><button class="primary" id="wolfBtn" onclick="blow()">Let the wolf blow</button><button class="outline" id="skipBtn" onclick="skipTest()" disabled title="Skip directly to the story result">Skip animation</button></div><p class="micro" style="margin:9px 0 2px">Classroom controls: 1–3 choose a house · Space starts · Esc skips · Page Up/Down changes chapters</p><div class="outcome" id="outcome" aria-live="polite"></div></div></div>
+  <div class="insight"><b>Critical insight:</b> Jacobs's text does not explicitly label the first two pigs “lazy.” It tells us what materials they receive. Could a different set of resources change our judgement?</div>
+  <aside class="host-notes">1.5–2 min: Invite a student to the laptop. First use “Enough resources” and bricks; then “Tight budget” and let them discover bricks are unavailable. Ask, “Is building from straw always a sign of laziness?” Clarify: coin/time values are invented for class discussion; they are not in Jacobs's story.</aside>
+</section>
+<section class="page" data-chapter="The moral jury" id="p3">
+  <p class="eyebrow">Chapter 3: The moral jury</p><h2>Are the first two pigs<br><span class="accent">really lazy?</span></h2><p class="lead-sm">There is no single correct vote. Ask classmates to raise their hands, then click each choice once per raised hand (or invite them to vote at the laptop).</p>
+  <div class="jury-layout"><div class="jury-cards"><button class="ballot" onclick="vote(0)"><span class="letter">A</span><span class="details"><strong>Their choices matter most.</strong><small>Planning and preparation explain the result.</small></span><span>＋</span></button><button class="ballot" onclick="vote(1)"><span class="letter">B</span><span class="details"><strong>Their resources matter most.</strong><small>We do not know what choices were available to them.</small></span><span>＋</span></button><button class="ballot" onclick="vote(2)"><span class="letter">C</span><span class="details"><strong>Both choices and circumstances matter.</strong><small>The moral becomes more complex when context matters.</small></span><span>＋</span></button><div class="insight"><b>Why this matters:</b> Children's stories do not simply entertain; they can shape how children judge success, failure, and responsibility.</div></div><aside class="jury-results"><div class="small-tag">Live classroom vote · local tally</div><div class="big-number" id="voteTotal" style="margin-top:17px">0</div><div class="sidenote" style="margin-bottom:20px">total votes</div><div class="vote-line"><div class="label"><span>A · Choices</span><span id="pc0">0%</span></div><div class="barbg"><div class="bar" id="bar0"></div></div></div><div class="vote-line"><div class="label"><span>B · Resources</span><span id="pc1">0%</span></div><div class="barbg"><div class="bar" id="bar1"></div></div></div><div class="vote-line"><div class="label"><span>C · Both</span><span id="pc2">0%</span></div><div class="barbg"><div class="bar" id="bar2"></div></div></div><div class="vote-tools"><button class="tinybtn" id="undoVote" onclick="undoVote()" disabled>↶ Undo last vote</button><button class="tinybtn" onclick="clearVotes()">↺ Reset votes</button></div><div class="jury-prompt">Who gets to decide the moral — the storyteller, the characters, or the audience?</div></aside></div>
+  <aside class="host-notes">1–2 min: Run a fast vote. Do not claim one answer is correct. Conclude: “The story invites a simple moral, but critical reading asks what the text actually says, and what we assume.” Note the text does not mention financial constraints either; that part is a hypothetical alternative reading.</aside>
+</section>
+<section class="page" data-chapter="Class challenge" id="p4">
+  <p class="eyebrow">Chapter 4: Team challenge</p><h2>Who was <span class="accent">paying attention?</span></h2><p class="lead-sm">Two teams. Five questions. Ten points per correct answer. Pick a team before answering. Discuss briefly after each reveal.</p>
+  <div class="quiz"><div class="quiz-card"><div class="small-tag" id="qCounter">Question 1 of 5</div><h3 id="qTitle">Loading the first question…</h3><div class="quiz-options" id="qOptions"></div><div class="quiz-feedback" id="qFeedback" aria-live="polite" aria-live="polite"></div><div class="quiz-review" id="quizReview" hidden></div><button class="primary" id="qNext" onclick="nextQuestion()" style="display:none">Next question →</button><button class="outline" id="qReviewBtn" onclick="toggleQuizReview()" hidden>Show answer review</button></div><aside class="scoreboard"><div class="sidenote">Choose who answers</div><div class="team-toggle" style="margin-top:12px"><button class="on" id="ta" onclick="chooseTeam(0)">Team A</button><button id="tb" onclick="chooseTeam(1)">Team B</button></div><div class="score-row"><div><div class="sidenote">Team A</div><div class="score" id="scoreA">0</div></div><div><div class="sidenote">Team B</div><div class="score" id="scoreB">0</div></div></div><p class="subtle">The quiz tests interpretation, not just plot memory. Switch teams between questions.</p><button class="tinybtn" onclick="resetQuiz()">↺ Restart challenge</button></aside></div>
+  <aside class="host-notes">2 min: Ask five questions rapidly. Invite students to defend an answer in one sentence. The point is to test evidence, adaptation, and meaning — not memorize names. Correct answers award +10 to the currently selected team.</aside>
+</section>
+<section class="page" data-chapter="The real lesson" id="p5">
+  <p class="eyebrow">Chapter 5: What the story teaches us</p><h2>More than <span class="accent">“work hard.”</span></h2><p class="lead-sm">A familiar nursery tale can become a lesson in literary interpretation when we look beyond the plot.</p>
+  <div class="takeaway-grid"><article class="takeaway"><div class="num">Discovery 01</div><strong>Versions change meanings.</strong><p>Different endings change how children experience danger, justice, and safety.</p></article><article class="takeaway"><div class="num">Discovery 02</div><strong>Choices need context.</strong><p>Calling characters “lazy” is an interpretation; critical readers separate explicit evidence from assumptions.</p></article><article class="takeaway"><div class="num">Discovery 03</div><strong>Readers create meaning.</strong><p>The same story can inspire questions about courage, cleverness, cooperation, and responsibility.</p></article></div>
+  <div class="insight" style="font-family:Georgia,serif;font-size:clamp(19px,2.5vw,28px)">“A simple tale is not necessarily a simple text.”</div>
+  <div class="source-list">Sources for text comparison: Joseph Jacobs, <i>English Fairy Tales</i> (1890), “The Story of the Three Little Pigs,” accessible via <a href="https://www.commonlit.org/texts/the-three-little-pigs/" target="_blank" rel="noopener">CommonLit</a> and <a href="https://www.surlalunefairytales.com/oldsite/threepigs/index.html" target="_blank" rel="noopener">SurLaLune</a>; compare a <a href="https://www.seojaestory.app/lesson/the-three-little-pigs" target="_blank" rel="noopener">softened modern retelling</a>. Resource/game mechanics are hypothetical teaching tools, not claims about the 1890 text.</div>
+  <div class="insight closing-note"><b>Closing question:</b> Which version would you read to a young child, and what would you want them to learn from it?</div><p class="micro" style="margin-top:15px">Offline-ready · Static HTML and local assets · No runtime downloads.</p>
+  <aside class="host-notes">Closing (30 sec): “The story is useful precisely because everyone knows it. We often accept its moral without checking the text. Today we saw how changed endings, available resources, and reader perspectives change interpretation.” Then Page Down to the Cem Yılmaz clip and the thank-you screen. 8–10 min total depending on participation.</aside>
+</section>
+<section class="page cem" data-chapter="A thought from Cem Yılmaz" id="p6">
+  <div class="cem-layout"><div class="cem-text"><p class="eyebrow">Chapter 6: A thought to take home</p><h2>A Thought from Cem Yılmaz</h2><p class="lead-sm">The brick house did not stop the wolf from coming. It gave the third pig a way to face him. In this short clip, Cem Yılmaz reflects on luck and preparation.</p><div class="insight cem-reading"><b>Our reading</b>Preparation does not guarantee success, but it helps us face the unexpected.</div><p class="micro cem-note">This sentence is our interpretation of his reflections, not a quotation from him.</p></div>
+  <figure class="cem-video"><div class="cem-frame"><video id="cemVideo" controls preload="none" playsinline src="assets/videos/cemyilmaz-quoete.mp4" aria-label="Video: Cem Yılmaz on luck and preparation"></video><button type="button" class="cem-play" id="cemPlay"><span aria-hidden="true">▶</span> Play video</button></div><figcaption>Video: Cem Yılmaz</figcaption></figure></div>
+  <aside class="host-notes">A thought to take home (about 1 min): “The brick house did not stop the wolf from coming. It gave the third pig a way to face him.” Click Play; the clip plays with its own sound. The sentence on screen is our reading, not his words.</aside>
+</section>
+<section class="page thanks" data-chapter="Thank you" id="p7">
+  <div class="thanks-card"><h2>Thank You for Being Part of the Story!</h2><p>Thank you to everyone who watched, participated, and shared their thoughts.</p><p class="thanks-credit">Created and Presented by H. Efe Şahinbaş</p></div>
+</section>
+</main>
+<footer class="bottombar"><div style="display:flex;align-items:center;gap:20px"><div class="progress" aria-label="Chapter progress"><button class="dot active" onclick="go(0)" title="Introduction" aria-label="Go to introduction"></button><button class="dot" onclick="go(1)" title="Versions" aria-label="Go to versions"></button><button class="dot" onclick="go(2)" title="House game" aria-label="Go to house game"></button><button class="dot" onclick="go(3)" title="Moral jury" aria-label="Go to moral jury"></button><button class="dot" onclick="go(4)" title="Quiz" aria-label="Go to quiz"></button><button class="dot" onclick="go(5)" title="Conclusion" aria-label="Go to conclusion"></button><button class="dot" onclick="go(6)" title="A thought from Cem Yılmaz" aria-label="Go to a thought from Cem Yılmaz"></button><button class="dot" onclick="go(7)" title="Thank you" aria-label="Go to thank you"></button></div><span class="micro" id="pagecount">01 / 08</span></div><div class="small-controls"><button onclick="go(currentPage-1)" id="prev" disabled>← Previous</button><button onclick="go(currentPage+1)" id="next">Next →</button></div></footer>
+<script>
+'use strict';
+
+// Studio V4 classroom-safe sound (OFF until a user explicitly enables it).
+const classroomAudio=(()=>{let ctx=null,on=false;const b=document.getElementById('soundToggle');
+ function play(kind){if(!on)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ctx=ctx||new C();if(ctx.state==='suspended')ctx.resume();
+ const tones=kind==='victory'?[[440,.12],[554,.12],[660,.24]]:kind==='failure'?[[240,.16],[190,.18]]:[[220,.08],[300,.09],[180,.1]];
+ const start=ctx.currentTime+.015;let elapsed=0;tones.forEach(([f,d])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=kind==='attack'?'sawtooth':'sine';o.frequency.setValueAtTime(f,start+elapsed);g.gain.setValueAtTime(0.0001,start+elapsed);g.gain.exponentialRampToValueAtTime(kind==='attack'?.022:.045,start+elapsed+.017);g.gain.exponentialRampToValueAtTime(.0001,start+elapsed+d);o.connect(g);g.connect(ctx.destination);o.start(start+elapsed);o.stop(start+elapsed+d+.02);elapsed+=d*.8})}catch(e){}}
+ b.addEventListener('click',()=>{on=!on;b.textContent='Sound: '+(on?'ON':'OFF');b.setAttribute('aria-pressed',String(on))});return {play}})();
+let studioRunId=0,studioTimers=[],stageAnimations=[];
+// V6 art direction: short, intentional gestures tied to the same clock as the original story beats.
+// Effects never affect game decisions, score, or the animation's elapsed time.
+const stageFX=(()=>{const g=document.getElementById('gameview'),speech=document.getElementById('fxSpeech');
+ const active=()=>!perf.on&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function clear(){g.classList.remove('fx-wind-on','fx-impact','fx-dialogue');speech.textContent=''}
+ function restart(name){g.classList.remove(name);void g.offsetWidth;g.classList.add(name)}
+ function gust(){if(active())restart('fx-wind-on')}
+ function impact(){if(active())restart('fx-impact')}
+ function dialogue(line){if(!active())return;speech.textContent=line;restart('fx-dialogue')}
+ return {clear,gust,impact,dialogue};
+})();
+function stageBeat(text){const el=document.getElementById('beatCallout');if(!el)return;el.textContent=text||'';el.classList.remove('active');if(text){void el.offsetWidth;el.classList.add('active')}}
+function stageLater(run,fn,ms){studioTimers.push(setTimeout(()=>{if(run===studioRunId&&currentPage===2)fn()},ms))}
+function stageClear(){studioTimers.forEach(clearTimeout);studioTimers=[];stageAnimations.forEach(a=>a.cancel());stageAnimations=[];stageBeat('');stageFX.clear()}
+function stageImpact(strong){if(perf.on||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const g=document.getElementById('gameview'),n=strong?3:6;
+ stageAnimations.push(g.animate([{transform:'translateX(0)'},{transform:`translateX(${n}px)`},{transform:`translateX(${-n}px)`},{transform:`translateX(${Math.ceil(n/2)}px)`},{transform:'translateX(0)'}],{duration:260,easing:'ease-out'}));
+}
+function syncStageControls(){document.querySelectorAll('[data-mat]').forEach(b=>{b.disabled=testInProgress||!available(b.dataset.mat);b.setAttribute('aria-pressed',String(b.dataset.mat===material))});document.querySelectorAll('[data-sc]').forEach(b=>{b.disabled=testInProgress;b.setAttribute('aria-pressed',String(b.dataset.sc===scenario))});const t=document.getElementById('artToggle');if(t)t.disabled=testInProgress;const skip=document.getElementById('skipBtn');if(skip)skip.disabled=!testInProgress}
+function cancelGameRun(){studioRunId++;stageClear();testInProgress=false;wolfRig.reset();aiCharacters.reset();document.getElementById('outcome').textContent='';const wb=document.getElementById('wolfBtn');wb.disabled=false;wb.textContent='Let the wolf blow';syncStageControls()}
+
+let currentPage=0,navReady=false;
+const perf={on:false,set(v,save){perf.on=!!v;document.documentElement.classList.toggle('lowperf',perf.on);const b=document.getElementById('perfToggle');b.setAttribute('aria-pressed',String(perf.on));b.textContent='Low performance: '+(perf.on?'ON':'OFF');if(window.aiCharacters)window.aiCharacters.refresh();if(save){try{localStorage.setItem('bft-lowperf',perf.on?'1':'0')}catch(e){}}}};
+(function(){let v=false;const q=new URLSearchParams(location.search).get('lowperf');if(q==='1'||q==='0'){v=q==='1'}else{try{v=localStorage.getItem('bft-lowperf')==='1'}catch(e){}}perf.set(v,false);document.getElementById('perfToggle').addEventListener('click',()=>perf.set(!perf.on,true))})();
+function fsActive(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function toggleFullscreen(){const d=document,el=d.documentElement;try{if(fsActive()){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{const r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
+(function(){const b=document.getElementById('fsToggle'),sync=()=>{b.textContent=fsActive()?'Exit full screen':'Full screen';b.setAttribute('aria-pressed',String(fsActive()))};if(!(document.fullscreenEnabled||document.webkitFullscreenEnabled)){b.hidden=true}b.addEventListener('click',toggleFullscreen);document.addEventListener('fullscreenchange',sync);document.addEventListener('webkitfullscreenchange',sync)})();
+const pages=[...document.querySelectorAll('.page')];
+function go(n){if(n<0||n>=pages.length)return;document.body.dataset.ch=String(n);if(n===2&&window.aiCharacters){aiCharacters.warm();if(currentPage!==2&&!testInProgress&&navReady)aiCharacters.enter()}if(currentPage===2&&n!==2){cancelGameRun()}const prev=pages[currentPage],ae=document.activeElement,focusLost=n!==currentPage&&prev&&ae&&prev.contains(ae);currentPage=n;pages.forEach((p,i)=>{p.classList.toggle('current',i===n);p.setAttribute('aria-hidden',i!==n?'true':'false')});document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('active',i===n));document.getElementById('pagecount').textContent=String(n+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');document.getElementById('chapterName').textContent=pages[n].dataset.chapter;document.getElementById('prev').disabled=n===0;document.getElementById('next').disabled=n===pages.length-1;window.scrollTo({top:0,behavior:'instant'});document.getElementById('pageNo').textContent='/ '+String(n+1).padStart(2,'0');if(navReady){document.getElementById('announcer').textContent='Chapter '+(n+1)+' of '+pages.length+': '+pages[n].dataset.chapter}if(focusLost){const h=pages[n].querySelector('h1,h2');h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
+document.getElementById('noteToggle').addEventListener('click',()=>{const on=document.body.classList.toggle('show-notes');document.getElementById('noteToggle').textContent='Presenter cues: '+(on?'ON':'OFF')});
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey&&!e.altKey){toggleFullscreen()}if(currentPage===2&&testInProgress&&e.key==='Escape'){e.preventDefault();skipTest()}if(currentPage===3&&e.key==='Backspace'){e.preventDefault();undoVote()}if(e.key==='PageDown'){e.preventDefault();go(currentPage+1)}if(e.key==='PageUp'){e.preventDefault();go(currentPage-1)}if(e.key==='ArrowRight'&&e.altKey){go(currentPage+1)}if(e.key==='ArrowLeft'&&e.altKey){go(currentPage-1)}if(currentPage===3&&['1','2','3'].includes(e.key)){vote(Number(e.key)-1)}if(currentPage===2&&!testInProgress&&['1','2','3'].includes(e.key)){setMaterial(['straw','sticks','bricks'][Number(e.key)-1])}if(currentPage===2&&e.code==='Space'&&!['BUTTON','A'].includes(document.activeElement.tagName)){e.preventDefault();blow()}});
+function toggleReveal(which){const reveal=document.getElementById(which+'reveal');const old=reveal.classList.toggle('open');document.getElementById(which+'mask').style.display=old?'none':'block';document.getElementById('reveal'+(which==='old'?'Old':'New')).textContent=old?'Hide the ending':'Reveal the ending'}
+/* === RIG JS === Editing source. prototype/wolf-huff-prototype.html is generated from these blocks by tools/build_prototype.py */
+const wolfRig=(()=>{
+  // Beat sheet (ms). Retime the whole performance here.
+  const B={aim:350,in1:450,full1:1050,hold1:1170,huff1:1250,rec1:1500,look:1650,in2:1800,crouch2:2000,full2:2350,hold2:2520,puff:2600,impact:2700,react:2950,outcome:3250},T=4300;
+  let anims=[];
+  const $=id=>document.getElementById(id);
+  // frames: [[ms,{css},easing-for-the-segment-that-starts-here?],...]; one animation per part over the whole timeline keeps every part in sync.
+  function track(el,frames){
+    el=typeof el==='string'?$(el):el; if(!el)return;
+    if(document.documentElement.classList.contains('ai-art') && el.closest && (el.closest('#wolfRig')||el.closest('#pigRig')))return;
+    const kf=frames.map(([ms,p,e])=>Object.assign({offset:ms/T,easing:e||'ease-in-out'},p));
+    if(kf[0].offset>0)kf.unshift(Object.assign({offset:0},frames[0][1]));
+    if(kf[kf.length-1].offset<1)kf.push(Object.assign({offset:1},frames[frames.length-1][1]));
+    anims.push(el.animate(kf,{duration:T,fill:'forwards'}));
+  }
+  const tf=v=>({transform:v}),op=(o,t)=>t===undefined?{opacity:o}:{opacity:o,transform:t};
+  const TR=(x,y)=>`translate(${x}px,${y}px)`,SC=(x,y)=>`scale(${x},${y===undefined?x:y})`,R=d=>`rotate(${d}deg)`,HR=(x,y,d)=>`translate(${x}px,${y}px) rotate(${d}deg)`;
+  const W=(x,r,k,sx,sy)=>`translate(${x}px,0px) rotate(${r}deg) skewX(${k}deg) scale(${sx},${sy})`,P=(x,y,sx,sy)=>`translate(${x}px,${y}px) scale(${sx},${sy})`;
+  function reset(){anims.forEach(a=>a.cancel());anims=[]}
+  // safe=true: house stands, wolf runs out of breath. safe=false: house falls, wolf gloats, pig escapes.
+  // lite=true (Low Performance Mode): same story beats, decorative secondary motion skipped.
+  function play(safe,reduce,lite){
+    reset();
+    if(!(window.CSS&&CSS.supports&&CSS.supports('transform-box','view-box')))reduce=true; // old engines: show the end pose, never a broken rig
+    const gv=$('gameview'),mat=(gv&&gv.dataset.build)||(safe?'bricks':'straw'),full=!lite;
+    const ft=(id,f)=>{if(full)track(id,f)};
+    // ---- Wolf: anticipation (crouch + glare) → inhale → hold → HUFF → recover → bigger inhale → tremble → PUFF → reaction
+    track('w-all',[[0,tf(TR(0,0))],[B.aim,tf(TR(2,0))],[B.in1,tf(TR(2,0))],[B.full1,tf(TR(-4,0))],[B.hold1,tf(TR(-4,0)),'ease-in'],[B.huff1,tf(TR(7,0)),'ease-out'],[B.rec1,tf(TR(0,0))],[B.full2,tf(TR(-6,0))],[2400,tf(TR(-5,0))],[2450,tf(TR(-7,0))],[B.hold2,tf(TR(-6,0)),'ease-in'],[B.puff,tf(TR(11,0)),'ease-out'],[B.react,tf(TR(0,0)),'ease-out'],
+      ...(safe?[]:[[3100,tf(TR(0,-12)),'ease-in'],[3250,tf(TR(0,0)),'ease-out'],[3400,tf(TR(0,-6)),'ease-in'],[3550,tf(TR(0,0))]])]);
+    track('w-legs',[[0,tf(SC(1,1))],[B.aim,tf(SC(1.02,.94))],[B.in1,tf(SC(1.02,.94))],[B.full1,tf(SC(1,1.03))],[B.hold1,tf(SC(1,1.03))],[B.huff1,tf(SC(1,1))],[B.in2,tf(SC(1,1))],[B.crouch2,tf(SC(1.03,.93))],[B.full2,tf(SC(1,1.04))],[B.hold2,tf(SC(1,1.04))],[B.puff,tf(SC(1,1))],[B.react,tf(SC(1,1))],
+      ...(safe?[[3350,tf(SC(1,1)),'ease-in'],[3600,tf(SC(1.12,.6)),'ease-out'],[3700,tf(SC(1.08,.66))]]:[])]);
+    track('w-upper',[[0,tf(TR(0,0))],[B.aim,tf(TR(0,4))],[B.in1,tf(TR(0,4))],[B.full1,tf(TR(0,-2))],[B.hold1,tf(TR(0,-2))],[B.huff1,tf(TR(0,0))],[B.in2,tf(TR(0,0))],[B.crouch2,tf(TR(0,4.6))],[B.full2,tf(TR(0,-2.6))],[B.hold2,tf(TR(0,-2.6))],[B.puff,tf(TR(0,0))],[B.react,tf(TR(0,0))],
+      ...(safe?[[3350,tf(TR(0,0)),'ease-in'],[3600,tf(TR(0,26)),'ease-out'],[3700,tf(TR(0,22))]]:[])]);
+    track('w-torso',[[0,tf(SC(1))],[B.aim,tf(SC(1.02,.98))],[B.in1,tf(SC(1.02,.98))],[B.full1,tf(SC(1.12,1.16))],[B.hold1,tf(SC(1.13,1.17)),'ease-in'],[B.huff1,tf(SC(.92,.94)),'ease-out'],[B.rec1,tf(SC(1))],[B.in2,tf(SC(1))],[B.full2,tf(SC(1.16,1.22))],[B.hold2,tf(SC(1.17,1.23)),'ease-in'],[B.puff,tf(SC(.88,.9)),'ease-out'],[B.react,tf(SC(.97))],
+      ...(safe?[[3600,tf(SC(1.03,.92))],[T,tf(SC(1.02,.93))]]:[[3100,tf(SC(1.06))],[T,tf(SC(1.03))]])]);
+    track('w-head',[[0,tf(HR(0,0,0))],[B.aim,tf(HR(4,2,5))],[B.in1,tf(HR(4,2,5))],[B.full1,tf(HR(-5,-5,-12))],[B.hold1,tf(HR(-5,-6,-13)),'ease-in'],[B.huff1,tf(HR(8,3,8)),'ease-out'],[B.rec1,tf(HR(0,0,0))],[B.look,tf(HR(1,0,3))],[B.in2,tf(HR(3,2,5))],[B.full2,tf(HR(-7,-7,-16))],[2400,tf(HR(-6,-7,-15))],[2450,tf(HR(-8,-7,-17))],[B.hold2,tf(HR(-7,-8,-16)),'ease-in'],[B.puff,tf(HR(10,4,10)),'ease-out'],[B.react,tf(HR(0,0,2))],
+      ...(safe?[[3300,tf(HR(0,4,10))],[3600,tf(HR(0,6,18))],[T,tf(HR(0,6,16))]]:[[3100,tf(HR(-2,-2,-9))],[3250,tf(HR(0,0,2))],[3400,tf(HR(-2,-1,-7))],[3550,tf(HR(0,0,0))],[T,tf(HR(0,0,-3))]])]);
+    track('w-cheek',[[0,tf(SC(1))],[B.in1,tf(SC(1))],[B.full1,tf(SC(1.5))],[B.hold1,tf(SC(1.58)),'ease-in'],[B.huff1,tf(SC(.8)),'ease-out'],[B.rec1,tf(SC(1))],[B.in2,tf(SC(1))],[B.full2,tf(SC(1.75))],[B.hold2,tf(SC(1.85)),'ease-in'],[B.puff,tf(SC(.75)),'ease-out'],[B.react,tf(SC(1))]]);
+    track('w-lid',[[0,tf('scaleY(0)')],[B.aim,tf('scaleY(.45)')],[B.in1,tf('scaleY(.35)')],[B.full1,tf('scaleY(0)')],[B.hold1,tf('scaleY(0)')],[B.huff1,tf('scaleY(.75)')],[B.rec1,tf('scaleY(.15)')],[B.look,tf('scaleY(.35)')],[B.in2,tf('scaleY(.45)')],[B.full2,tf('scaleY(0)')],[B.hold2,tf('scaleY(0)')],[B.puff,tf('scaleY(.85)')],[B.react,tf('scaleY(.2)')],
+      ...(safe?[[3300,tf('scaleY(.5)')],[T,tf('scaleY(.55)')]]:[[3100,tf('scaleY(0)')],[3350,tf('scaleY(.38)')],[T,tf('scaleY(.38)')]])]);
+    track('w-brow',[[0,tf(HR(0,0,0))],[B.aim,tf(HR(0,2,9))],[B.in1,tf(HR(0,2,9))],[B.full1,tf(HR(0,-4,-6))],[B.hold1,tf(HR(0,-4,-7))],[B.huff1,tf(HR(0,2,13))],[B.rec1,tf(HR(0,1,5))],[B.look,tf(HR(0,1,9))],[B.in2,tf(HR(0,2,9))],[B.full2,tf(HR(0,-5,-8))],[B.hold2,tf(HR(0,-5,-9))],[B.puff,tf(HR(0,2,15))],[B.react,tf(HR(0,0,6))],
+      ...(safe?[[3300,tf(HR(0,-2,-15))],[T,tf(HR(0,-2,-15))]]:[[3100,tf(HR(0,1,11))],[T,tf(HR(0,1,11))]])]);
+    track('w-arm',[[0,tf(R(0))],[B.aim,tf(R(-12))],[B.in1,tf(R(-12))],[B.full1,tf(R(28))],[B.hold1,tf(R(30)),'ease-in'],[B.huff1,tf(R(-22)),'ease-out'],[B.rec1,tf(R(0))],[B.in2,tf(R(6))],[B.full2,tf(R(34))],[B.hold2,tf(R(36)),'ease-in'],[B.puff,tf(R(-28)),'ease-out'],[B.react,tf(R(0))],
+      ...(safe?[[3600,tf(R(14))],[T,tf(R(14))]]:[[3150,tf(R(-95))],[3300,tf(R(-88))],[3450,tf(R(-97))],[3600,tf(R(-90))],[T,tf(R(-92))]])]);
+    ft('w-eye',[[0,tf(SC(1))],[B.full1,tf(SC(1.14))],[B.hold1,tf(SC(1.2))],[B.huff1,tf(SC(1))],[B.full2,tf(SC(1.2))],[B.hold2,tf(SC(1.3))],[B.puff,tf(SC(1))],[B.react,tf(SC(1))],...(safe?[[3400,tf(SC(1.08))]]:[])]);
+    ft('w-pupil',[[0,tf(TR(0,0))],[B.aim,tf(TR(2,0))],[B.rec1,tf(TR(2,0))],[B.look,tf(TR(2.5,1.5))],[B.in2,tf(TR(2,0))],[B.react,tf(TR(2,0))],...(safe?[[3400,tf(TR(-1,2.5))]]:[[3150,tf(TR(3,1))]])]);
+    ft('w-ears',[[0,tf(R(0))],[B.aim,tf(R(-6))],[B.full1,tf(R(-22))],[B.hold1,tf(R(-24))],[B.huff1,tf(R(10))],[B.rec1,tf(R(0))],[B.full2,tf(R(-26))],[B.hold2,tf(R(-28))],[B.puff,tf(R(12))],[B.react,tf(R(0))],...(safe?[[3600,tf(R(-40))]]:[[3100,tf(R(8))],[T,tf(R(4))]])]);
+    ft('w-tail',[[0,tf(R(0))],[B.full1,tf(R(8))],[B.huff1,tf(R(-6))],[B.rec1,tf(R(0))],[B.full2,tf(R(10))],[B.puff,tf(R(-8))],[B.react,tf(R(0))],
+      ...(safe?[[3600,tf(R(-30))]]:[[3100,tf(R(18))],[3250,tf(R(-10))],[3400,tf(R(18))],[3550,tf(R(-10))],[3700,tf(R(12))],[3850,tf(R(0))]])]);
+    ft('w-scarftail',[[0,tf(R(0))],[B.huff1,tf(R(0))],[1320,tf(R(16))],[1420,tf(R(-8))],[B.rec1,tf(R(0))],[B.puff,tf(R(0))],[2680,tf(R(22))],[2800,tf(R(-10))],[B.react,tf(R(4))],[3100,tf(R(0))]]);
+    ft('w-intake',[[0,op(0,TR(12,0))],[B.in1,op(0,TR(12,0))],[B.in1+150,op(1,TR(8,0))],[B.full1-50,op(1,TR(-10,0))],[B.full1,op(0,TR(-12,0))],[B.in2,op(0,TR(12,0))],[B.in2+150,op(1,TR(8,0))],[B.full2-50,op(1,TR(-10,0))],[B.full2,op(0,TR(-12,0))]]);
+    // Mouth swaps: closed → "O" on each blow → tongue-out (stands) or grin (falls)
+    track('w-m-o',[[0,op(0,SC(.6))],[B.huff1-25,op(0,SC(.6))],[B.huff1,op(1,SC(1))],[B.rec1-40,op(1,SC(1))],[B.rec1,op(0,SC(.6))],[B.puff-25,op(0,SC(.6))],[B.puff,op(1,SC(1.35))],[B.react-40,op(1,SC(1.35))],[B.react,op(0,SC(.6))]]);
+    track('w-m-closed',[[0,op(1)],[B.huff1-25,op(1)],[B.huff1,op(0)],[B.rec1-40,op(0)],[B.rec1,op(1)],[B.puff-25,op(1)],[B.puff,op(0)],[T,op(0)]]);
+    track(safe?'w-m-tired':'w-m-grin',[[0,op(0)],[B.react-40,op(0)],[B.react,op(1)]]);
+    if(safe){track('w-sweat',[[0,op(0,TR(0,0))],[3300,op(0,TR(0,0))],[3400,op(1,TR(0,0))],[T,op(1,TR(0,14))]]);
+      ft('w-stars',[[0,op(0,R(0))],[3450,op(0,R(0))],[3600,op(1,R(40)),'linear'],[T,op(1,R(260))]]);}
+    // ---- Wind: one gust on the huff, three on the puff
+    const g=(o,a)=>({strokeDashoffset:String(o),opacity:a});
+    const gust=(id,both)=>track(id,[[0,g(28,0)],...(both?[[B.huff1-10,g(28,0)],[B.huff1,g(28,.8),'ease-out'],[B.huff1+450,g(-100,0)]]:[]),[B.puff-10,g(28,0)],[B.puff,g(28,1),'ease-out'],[B.puff+550,g(-100,0)],[T,g(-100,0)]]);
+    gust('g2',true);if(full){gust('g1',false);gust('g3',false)}
+    // ---- House: shiver on the huff; on the puff the roof lifts and the walls fold (weak) or the house wobbles and holds (strong)
+    const house=$('house'),wall=house&&house.querySelector('.house-wall'),roof=house&&house.querySelector('.roof');
+    const W0=W(0,0,0,1,1),shiver=[[0,tf(W0)],[B.huff1+30,tf(W0)],[B.huff1+90,tf(W(3,1,0,1,1))],[B.huff1+160,tf(W(-2,-.8,0,1,1))],[B.huff1+240,tf(W(1,.4,0,1,1))],[B.huff1+320,tf(W0)]];
+    if(wall)track(wall,shiver.concat(safe?[[B.puff+60,tf(W0)],[B.puff+160,tf(W(2,1.5,-2,1,1))],[B.puff+280,tf(W(-1,-.8,1,1,1))],[B.puff+400,tf(W0)]]
+      :[[B.impact,tf(W0)],[B.impact+100,tf(W(2,4,-4,1,1))],[B.react,tf(W(6,9,-12,1,.9)),'ease-in'],[3250,tf(W(20,12,-24,1.12,.22))]]));
+    if(roof)track(roof,safe?[[0,op(1,HR(0,0,180))],[B.puff+80,op(1,HR(0,0,180))],[B.puff+180,op(1,HR(0,-8,183))],[B.puff+320,op(1,HR(0,0,180))]]
+      :[[0,op(1,HR(0,0,180))],[B.impact,op(1,HR(0,0,180)),'ease-out'],[B.impact+150,op(1,HR(26,-48,206))],[B.impact+450,op(0,HR(70,-30,250))]]);
+    if(house&&safe)track(house,[[0,tf(HR(0,0,0))],[B.puff+60,tf(HR(0,0,0))],[B.puff+160,tf(HR(8,0,2))],[B.puff+260,tf(HR(0,0,0))],[B.puff+360,tf(HR(6,0,1.5))],[B.puff+460,tf(HR(0,0,0))],[B.puff+560,tf(HR(3,0,.5))],[B.puff+660,tf(HR(0,0,0))]]);
+    if(house&&!safe&&full)house.querySelectorAll('.debris g').forEach((d,i)=>{const k=[[30,40,60,200],[60,60,80,-260],[80,30,70,300],[40,20,40,-180],[90,45,55,240],[50,70,90,-320],[20,25,30,160],[100,20,45,-200]][i%8];
+      track(d,[[0,op(0,HR(0,0,0))],[B.impact+60,op(0,HR(0,0,0))],[B.impact+100,op(1,HR(0,0,0)),'ease-out'],[B.react+150,op(1,HR(k[0]*.6,-k[1],k[3]*.5)),'ease-in'],[3700,op(0,HR(k[0],k[2],k[3]))]]);});
+    // ---- Pig (the one matching the chosen material): worries, flinches, covers its face, then cheers (brick) or escapes (straw: fast; furze: looks back first)
+    const pig=$('p-'+mat);
+    if(pig){const q=c=>pig.querySelector(c),cover={straw:148,sticks:151,bricks:143}[mat]||148,R0=B.react;
+      track(pig,[[0,tf(P(0,0,1,1))],[B.huff1+40,tf(P(0,0,1,1))],[B.huff1+110,tf(P(3,0,1.05,.9))],[B.rec1,tf(P(0,0,1,1))],[B.puff+40,tf(P(0,0,1,1))],[B.puff+120,tf(P(5,0,1.08,.86))],[R0-100,tf(P(0,0,1,1))],
+        ...(safe?[[R0,tf(P(0,0,1,1)),'ease-out'],[R0+150,tf(P(0,-7,1,1.03)),'ease-in'],[R0+300,tf(P(0,0,1.04,.96))],[R0+420,tf(P(0,0,1,1)),'ease-out'],[R0+570,tf(P(0,-5,1,1.02)),'ease-in'],[R0+720,tf(P(0,0,1,1))]]
+          :mat==='sticks'?[[R0,tf(P(0,0,-1,1))],[R0+200,tf(P(0,0,-1,1))],[R0+320,tf(P(0,0,1,1))],[R0+520,tf(P(0,0,1,1))],[R0+600,tf(P(0,0,-1,1))],[R0+760,tf(P(40,-6,-1,1))],[R0+920,tf(P(110,0,-1,1))],[R0+1080,tf(P(190,-6,-1,1))],[R0+1240,tf(P(260,0,-1,1))]]
+          :[[R0,tf(P(0,0,-1,1))],[R0+120,tf(P(10,-8,-1,1))],[R0+240,tf(P(40,0,-1,1))],[R0+360,tf(P(80,-8,-1,1))],[R0+480,tf(P(130,0,-1,1))],[R0+600,tf(P(190,-8,-1,1))],[R0+720,tf(P(260,0,-1,1))]])]);
+      track(q('.pg-arm'),[[0,tf(R(0))],[B.huff1,tf(R(0))],[B.huff1+80,tf(R(cover*.5))],[B.rec1+100,tf(R(0))],[B.puff-60,tf(R(0))],[B.puff+40,tf(R(cover))],[R0-60,tf(R(cover))],
+        ...(safe?[[R0+80,tf(R(0))],[R0+250,tf(R(85))],[R0+400,tf(R(110))],[R0+550,tf(R(85))],[R0+700,tf(R(110))],[R0+900,tf(R(20))]]:[[R0+40,tf(R(0))],[R0+300,tf(R(-30))],[R0+450,tf(R(30))],[R0+600,tf(R(-30))],[R0+750,tf(R(30))]])]);
+      track(q('.pg-eyes'),[[0,tf('scaleY(1)')],[B.huff1+60,tf('scaleY(1)')],[B.huff1+100,tf('scaleY(.35)')],[B.rec1,tf('scaleY(1)')],[B.puff+40,tf('scaleY(1)')],[B.puff+80,tf('scaleY(.25)')],[R0-60,tf('scaleY(.25)')],[R0+60,tf('scaleY(1)')],...(safe?[[R0+300,tf('scaleY(.6)')]]:[])]);
+      track(q('.pg-m-smile'),[[0,op(1)],[B.aim+200,op(1)],[B.aim+300,op(0)]]);
+      track(q('.pg-m-o'),[[0,op(0)],[B.aim+200,op(0)],[B.aim+300,op(1)],...(safe?[[R0,op(1)],[R0+80,op(0)]]:[])]);
+      if(safe)track(q('.pg-m-cheer'),[[0,op(0)],[R0,op(0)],[R0+80,op(1)]]);
+      if(full)track(q('.pg-brow'),[[0,tf(TR(0,0))],[B.aim+300,tf(TR(0,-2))],...(safe?[[R0+100,tf(TR(0,-3))]]:[])]);}
+    if(reduce)anims.forEach(a=>a.finish());
+    return anims;
+  }
+  // Static copy of a rig part with prefixed ids (used for the title scene and the prototype lineup).
+  function cloneArt(id,prefix){const src=$(id);if(!src)return null;const c=src.cloneNode(true);
+    [c].concat([].slice.call(c.querySelectorAll('[id]'))).forEach(n=>{if(n.id)n.id=prefix+n.id});
+    [].slice.call(c.querySelectorAll('[clip-path]')).forEach(n=>n.setAttribute('clip-path',n.getAttribute('clip-path').replace('url(#','url(#'+prefix)));
+    return c;}
+  return {play,reset,cloneArt,T,OUTCOME:B.outcome,beats:B,get anims(){return anims}};
+})();
+/* === end RIG JS === */
+function buildIntro(){const s=document.getElementById('introScene');if(!s||s.childNodes.length)return;const NS='http://www.w3.org/2000/svg';const w=wolfRig.cloneArt('wolfRig','intro-');w.removeAttribute('class');[['x',0],['y',58],['width',250],['height',250]].forEach(a=>w.setAttribute(a[0],a[1]));s.appendChild(w);[['straw',250],['sticks',340],['bricks',430]].forEach(p=>{const m=p[0],x=p[1],sv=document.createElementNS(NS,'svg'),g=document.createElementNS(NS,'g');[['viewBox','0 0 120 150'],['x',x],['y',188],['width',92],['height',115]].forEach(a=>sv.setAttribute(a[0],a[1]));[['stroke','#15212a'],['stroke-width',3],['stroke-linejoin','round'],['stroke-linecap','round']].forEach(a=>g.setAttribute(a[0],a[1]));g.appendChild(wolfRig.cloneArt('p-'+m,'intro-'));sv.appendChild(g);s.appendChild(sv);const u=document.createElementNS(NS,'use');u.setAttribute('href','#ico-'+m);[['x',x+31],['y',306],['width',30],['height',30]].forEach(a=>u.setAttribute(a[0],a[1]));s.appendChild(u)})}
+buildIntro();
+let scenario='plenty',material='bricks',testInProgress=false;
+const resources={plenty:{coins:5,days:5,title:'Enough resources'},limited:{coins:2,days:2,title:'Tight budget'},emergency:{coins:1,days:1,title:'One-day emergency'}};
+const materials={straw:{coins:1,days:1,def:1,title:'straw'},sticks:{coins:2,days:2,def:2,title:'stick'},bricks:{coins:4,days:4,def:4,title:'brick'}};
+function available(m){const s=resources[scenario],t=materials[m];return t.coins<=s.coins&&t.days<=s.days}
+
+/* === AI ART CHARACTER CONTROLLER — V5 deterministic sprite atlas playback === */
+const aiCharacters=(()=>{
+ const doc=document.documentElement,btn=document.getElementById('artToggle'),base='assets/ai/';
+ const manifest={
+  // starts[] = authored frame start times (ms) taken from the original animated WebPs, so the huff (1250), puff (2600)
+  // and reaction (2950) poses land on the same beats as the house/gust timeline. keys[] are always drawn on time, even under
+  // the low-performance cap: wind-up (9, 28) and the first lunge frames (11, 30) so the lunge appears with the gust.
+  'wolf-house-falls':{cols:7,count:42,duration:4300,keys:[1,9,11,17,20,28,30,36],starts:[0,450,525,600,675,750,825,900,975,1250,1281,1312,1343,1374,1405,1436,1467,1500,1600,1700,1800,1868,1936,2004,2072,2140,2208,2276,2600,2643,2686,2729,2772,2815,2858,2901,2950,3175,3400,3625,3850,4075]},
+  'wolf-house-stands':{cols:8,count:44,duration:4300,keys:[1,9,11,17,20,28,30,36],starts:[0,450,525,600,675,750,825,900,975,1250,1281,1312,1343,1374,1405,1436,1467,1500,1600,1700,1800,1868,1936,2004,2072,2140,2208,2276,2600,2643,2686,2729,2772,2815,2858,2901,2950,3118,3286,3454,3622,3790,3958,4126]},
+  'straw-building':{cols:4,count:8,duration:1120,keys:[],starts:[0,140,280,420,560,700,840,980]},
+  'sticks-building':{cols:4,count:8,duration:1120,keys:[],starts:[0,140,280,420,560,700,840,980]},
+  'bricks-building':{cols:4,count:8,duration:1120,keys:[],starts:[0,140,280,420,560,700,840,980]},
+  // V7: unused clips from characters-ai/wolf (walking cycle, panicked running, anger escalation), re-framed to the same feet line
+  'wolf-walk':{cols:8,count:8,duration:960,keys:[],starts:[0,120,240,360,480,600,720,840]},
+  'wolf-run':{cols:6,count:6,duration:600,keys:[],starts:[0,100,200,300,400,500]},
+  'wolf-anger':{cols:6,count:6,duration:1080,keys:[],starts:[0,180,360,540,720,900]}
+ };
+ // Pig masters framed like their build-atlas frame 0: [dx%, dy%, scale]. The pig art faces right, so it is mirrored.
+ const PIGFRAME={straw:[4.1,-3.7,.95],sticks:[2.6,-1.0,.978],bricks:[4.6,-1.0,.972]};
+ const pigT=(x,y,k)=>{const f=PIGFRAME[mat]||[0,0,1];return `translate(${x}px,${y}px) scaleX(${k}) translate(${f[0]}%,${f[1]}%) scale(${f[2]})`};
+ let w=document.getElementById('aiWolf'),p=document.getElementById('aiPig');
+ const wc=document.getElementById('aiWolfCanvas'),pc=document.getElementById('aiPigCanvas');
+ let mat='bricks',token=0,active=false,preloaded=false,failed=false;const LOWPERF_FPS=8; // 125 ms: every 140 ms build frame and every wolf hold is drawn; only the fast lunge in-betweens are thinned
+ const tasks=new Map(),timers=[],cache=new Map(),qs=new URLSearchParams(location.search),forced=qs.get('art');
+ const studio=()=>doc.classList.contains('ai-art'),reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function reload(node,file){if(!studio()||node.dataset.file===file)return;node.dataset.file=file;node.src=base+file}
+ function hideCanvas(c){c.style.display='none';const img=c===wc?w:p;img.style.visibility='visible'}
+ function clear(){++token;timers.splice(0).forEach(clearTimeout);tasks.forEach(id=>cancelAnimationFrame(id));tasks.clear();[p,w,wc,pc].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));const hv=document.getElementById('house');if(hv)hv.getAnimations().filter(a=>a.effect&&a.effect.getKeyframes().some(k=>k.clipPath)).forEach(a=>a.cancel());const g=document.getElementById('gameview');if(g)g.getAnimations().filter(a=>a.id==='v7-camera').forEach(a=>a.cancel());hideCanvas(wc);hideCanvas(pc)}
+ function later(fn,time){const t=token;timers.push(setTimeout(()=>{if(t===token)fn()},time))}
+ function idleWolf(){reload(w,(perf.on||reduce())?'wolf-master.webp':'wolf-idle.webp')}
+ function poseReset(){w.style.transform='';w.style.visibility='';wc.style.transform='';p.style.transform=pigT(0,0,-1);p.style.opacity='1';hideCanvas(wc);hideCanvas(pc)}
+ function reset(){clear();active=false;wolfGone=false;poseReset();idleWolf();reload(p,mat+'-master.webp')}
+ function refresh(){if(!active)idleWolf()}
+ // Static atlases are not self-animating. Their frames start at the *exact* moment the story begins,
+ // are synchronized with the shared 4.3 s house timeline, and skip frames if the classroom PC stalls.
+ // A 12 fps cap reduces upload work on old integrated graphics. Low Performance Mode uses 7 fps.
+ // Two steps: download() fetches the atlas in the background after page load (network only); loadAtlas() turns it into an
+ // ImageBitmap (decoded once, kept decoded) when the house game opens or on first use. Decoding ~11 MB at the first
+ // drawImage() instead would freeze the page for a moment exactly when the wolf starts; decoding at page load would
+ // compete with the title page.
+ const downloads=new Map();
+ function download(name){if(downloads.has(name))return downloads.get(name);
+  const promise=new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>{downloads.delete(name);resolve(null)};im.src=base+name+'-atlas.webp'});
+  downloads.set(name,promise);return promise;}
+ function loadAtlas(name){if(cache.has(name))return cache.get(name);
+  const promise=download(name).then(im=>{if(!im){cache.delete(name);return null}const plain=()=>im;
+    if(window.createImageBitmap)return createImageBitmap(im).then(bmp=>{bmp.atlasName=name;return bmp},()=>im.decode?im.decode().then(plain,plain):im);
+    return im.decode?im.decode().then(plain,plain):im;});
+  cache.set(name,promise);return promise;}
+ // Called when chapter 2 opens: decode the two wolf atlases and the selected pig's build, one after another.
+ function warm(){if(!studio())return;['wolf-walk','wolf-house-falls','wolf-house-stands',mat+'-building','wolf-anger','wolf-run'].reduce((c,n)=>c.then(()=>studio()?loadAtlas(n):null),Promise.resolve())}
+ const within=(promise,ms)=>Promise.race([promise,new Promise(r=>setTimeout(()=>r('timeout'),ms))]);
+ function frame(name,img,canvas,n){const c=manifest[name],ctx=canvas.getContext('2d',{alpha:true});
+  if(!ctx)return;const cell=256,x=(n%c.cols)*cell,y=Math.floor(n/c.cols)*cell;
+  ctx.clearRect(0,0,cell,cell);ctx.drawImage(img,x,y,cell,cell,0,0,cell,cell);
+ }
+ function play(name,img,canvas,opt){opt=opt||{};const config=manifest[name],my=token,starts=config.starts,duration=config.duration,count=config.count;
+   const baseImg=canvas===wc?w:p;baseImg.style.visibility='hidden';canvas.style.display='block';
+   let prev=0,lastTime=0;const start=performance.now(),fps=perf.on?LOWPERF_FPS:12;
+   // The attack follows the house/gust timeline's own clock (one shared clock); other clips use the wall clock.
+   const rigClock=()=>{if(!opt.rig)return null;const a=wolfRig.anims[0];return a&&a.playState!=='idle'&&a.playState!=='finished'&&a.currentTime!=null?a.currentTime:null};
+   function step(now){if(my!==token||!studio()){hideCanvas(canvas);tasks.delete(canvas);return}
+    const rc=rigClock(),elapsed=rc!==null?rc:(opt.rig&&now-start<250?0:now-start),local=opt.loop?elapsed%duration:elapsed;
+    let n=0;while(n+1<count&&starts[n+1]<=local)n++;
+    // Late frames are skipped (story time follows the clock); the redraw rate is capped, but key poses are drawn on time.
+    const key=!opt.loop&&config.keys.some(k=>k>prev&&k<=n);
+    if(n!==prev&&(key||now-lastTime>=1000/fps||(!opt.loop&&n===count-1))){frame(name,img,canvas,n);lastTime=now}
+    prev=n;
+    if(!opt.loop&&elapsed>=duration){if(n!==count-1)frame(name,img,canvas,count-1);tasks.delete(canvas);return}
+    tasks.set(canvas,requestAnimationFrame(step));
+   }
+   frame(name,img,canvas,0);lastTime=start;tasks.set(canvas,requestAnimationFrame(step));
+ }
+ // V7 acting helpers. Every helper checks the token, so Skip / chapter change / replay / art toggle cancel them cleanly.
+ const gv=document.getElementById('gameview'),house=document.getElementById('house');let wolfGone=false;
+ const showy=()=>studio()&&!reduce()&&!perf.on;
+ function pigNudge(dx,ms){p.animate([{transform:pigT(0,0,-1)},{transform:pigT(dx,1,-1)},{transform:pigT(0,0,-1)}],{duration:ms,easing:'cubic-bezier(0.22,1,0.36,1)'})}
+ function walkOn(){if(!showy())return;const my=token;
+   within(loadAtlas('wolf-walk'),600).then(img=>{if(my!==token||!img||img==='timeout'||!studio())return;
+     play('wolf-walk',img,wc,{loop:true});
+     wc.animate([{transform:'translateX(-120%)'},{transform:'translateX(0)'}],{duration:1500,easing:'cubic-bezier(0.22,1,0.36,1)'});
+     later(()=>hideCanvas(wc),1500)})}
+ function houseReveal(){if(!showy()||!house)return;
+   house.animate([{clipPath:'inset(100% -40px 0 -40px)'},{clipPath:'inset(-80px -40px 0 -40px)'}],{duration:1120,easing:'steps(8,end)'})}
+ function camera(){if(!showy())return;
+   gv.animate([{scale:'1'},{scale:'1.035',offset:.84},{scale:'1'}],{duration:950,easing:'ease-in-out',id:'v7-camera'})}
+ function brickExit(my){
+   // House resisted: hold the exhausted pose, a comic anger stomp, then a mirrored panic run off-stage; the pig celebrates.
+   later(()=>{within(loadAtlas('wolf-anger'),400).then(img=>{if(my!==token||!img||img==='timeout')return;active=true;play('wolf-anger',img,wc)})},700);
+   later(()=>{within(loadAtlas('wolf-run'),400).then(img=>{if(my!==token||!img||img==='timeout')return;
+     play('wolf-run',img,wc,{loop:true});
+     wc.animate([{transform:'scaleX(-1) translateX(0)'},{transform:'scaleX(-1) translateX(135%)'}],{duration:900,easing:'cubic-bezier(0.5,0,0.75,0)',fill:'forwards'})})},1780);
+   later(()=>{const id=tasks.get(wc);if(id!==undefined){cancelAnimationFrame(id);tasks.delete(wc)}wc.getAnimations().forEach(a=>a.cancel());wolfGone=true;active=false;w.style.visibility='hidden';wc.style.display='none';
+     p.animate([{transform:pigT(0,0,-1)},{transform:pigT(0,-14,-1)},{transform:pigT(0,0,-1)}],{duration:340,iterations:3,easing:'ease-out'})},2700)}
+ function preload(){if(preloaded||!studio())return;preloaded=true;
+  // Only preload the most likely first scene; other clips are fetched on demand.
+  const order=['wolf-house-falls','wolf-house-stands','wolf-walk',mat+'-building','wolf-anger','wolf-run','straw-building','sticks-building','bricks-building'];
+  const fn=()=>order.reduce((chain,n)=>chain.then(()=>studio()?download(n):null),Promise.resolve());
+  if('requestIdleCallback' in window)requestIdleCallback(fn,{timeout:2600});else setTimeout(fn,1100);
+ }
+ function choose(m,animate){const returning=wolfGone;wolfGone=false;mat=m;reset();if(returning)walkOn();if(!animate||!studio()||reduce())return;if(navReady)houseReveal();
+   const t=token,name=m+'-building';within(loadAtlas(name),600).then(img=>{
+     if(token!==t||!studio()||!img||img==='timeout')return;
+     play(name,img,pc);later(()=>hideCanvas(pc),1120);
+   });
+ }
+ function finish(safe){clear();active=false;wolfGone=false;poseReset();reload(w,safe?'wolf-exhausted-end.webp':'wolf-victory-end.webp');
+  if(!safe)p.style.transform=pigT(165,0,1);
+ }
+ async function attack(safe,shouldReduce){clear();active=true;poseReset();reload(p,mat+'-master.webp');
+  if(!studio())return;
+  if(shouldReduce){finish(safe);return}
+  const name=safe?'wolf-house-stands':'wolf-house-falls',my=token;
+  const img=await within(loadAtlas(name),8000);
+  if(my!==token||!studio())return;
+  if(!img||img==='timeout'){
+    // Keep the interactive teaching experience alive even if an atlas is missing or the network is very slow.
+    onFail(img==='timeout'?'The Studio animation did not load in time; switched to Classic drawings for this visit.':'The Studio frame atlas could not load; switched to Classic drawings.');return;
+  }
+  wolfGone=false;play(name,img,wc,{rig:true});
+  later(()=>{if(my===token)pigNudge(7,320)},wolfRig.beats.huff1+20);
+  later(()=>{if(my===token)camera()},wolfRig.beats.in2);
+  later(()=>{if(my===token)pigNudge(12,360)},wolfRig.beats.puff+20);
+  // The pig reacts on the reaction beat: hops when the house stands, escapes (as in Classic) when it falls.
+  later(()=>{if(my!==token)return;p.animate(safe?[{transform:pigT(0,0,-1)},{transform:pigT(0,-13,-1)},{transform:pigT(0,0,-1)}]:[{transform:pigT(0,0,-1)},{transform:pigT(0,0,1)},{transform:pigT(165,0,1)}],
+    safe?{duration:380,iterations:2}:{duration:1000,fill:'forwards',easing:'ease-in'})},wolfRig.beats.react);
+  later(()=>{if(my!==token)return;hideCanvas(wc);reload(w,safe?'wolf-exhausted-end.webp':'wolf-victory-end.webp');active=false;if(safe)brickExit(my)},4300);
+ }
+ function setArt(on,save){on=!!on&&!failed;doc.classList.toggle('ai-art',on);
+  btn.setAttribute('aria-pressed',String(on));btn.textContent='Art: '+(on?'STUDIO':'CLASSIC');
+  if(on)document.querySelectorAll('.ai-intro img[data-src]').forEach(im=>{if(!im.getAttribute('src'))im.src=im.dataset.src});
+  reset();wolfRig.reset();stageClear();if(on&&document.readyState==='complete')setTimeout(preload,700);
+  if(save){try{localStorage.setItem('bft-art',on?'1':'0')}catch(e){}}
+ }
+ function onFail(msg){if(failed)return;failed=true;setArt(false,false);btn.title=typeof msg==='string'?msg:'Studio images unavailable; Classic mode activated.'}
+ document.querySelectorAll('.ai-intro img,#aiPig').forEach(im=>im.addEventListener('error',()=>onFail('Essential Studio art unavailable; switched to Classic mode.')));
+ document.getElementById('gameview').addEventListener('error',e=>{if(e.target&&e.target.id==='aiWolf')onFail('Essential wolf image unavailable; switched to Classic mode.')},true);
+ window.addEventListener('load',()=>setTimeout(preload,1500));
+ let use=true;if(forced==='classic'||forced==='studio')use=forced==='studio';else{try{const stored=localStorage.getItem('bft-art');if(stored!==null)use=stored==='1'}catch(e){}}
+ setArt(use,false);btn.addEventListener('click',()=>{if(testInProgress)return;setArt(!studio(),true)});
+ function enter(){clear();active=false;wolfGone=false;poseReset();idleWolf();walkOn()}
+ return {choose,attack,reset,refresh,finish,warm,enter,get state(){return {studio:studio(),active,failed,preloaded,mat,wolfGone,atlases:[...cache.keys()]}}};
+})();
+window.aiCharacters=aiCharacters;
+/* === V7 HOMEPAGE SCENE: a 12 s acted loop on the title page ===
+   Poses are atlas cells built by tools/make_hero_atlases.py from the original character art (nothing is stretched or
+   redrawn). One clock: the wolf's loop animation; every other actor's loop starts at the same time, and the pose
+   scheduler reads that clock, so story timing never depends on the frame rate. Runs only on the title page, in Studio
+   art, with the page visible; Low Performance and reduced motion show still poses (taps still swap the pose). */
+const heroScene=(()=>{
+ const doc=document.documentElement,page=document.getElementById('p0'),cast=document.getElementById('heroCast');
+ if(!cast)return {sync(){},get state(){return {}}};
+ const intro=cast.parentNode,air=document.querySelector('.hero-air'),LOOP=12000,BREATH=300,RDUR=1400;
+ // acts: [from, to, pose] in loop ms. move: [ms, transform] keyframes of the whole body (feet-anchored, never rotated).
+ const A={
+  wolf:{file:'hero-wolf',cols:4,rows:2,breath:5, // cells 0-4 breathing, 5 blink, 6 sly fists (tap only), 7 lean with a raised brow and sly grin
+   acts:[[1300,1450,5],[6700,8500,7],[10300,10450,5]],
+   move:[[0,'none'],[2000,'none'],[3000,'translateX(4px)'],[6000,'translateX(4px)'],[6400,'translate(3px,3px)'],[6900,'translateX(12px)'],[8500,'translateX(12px)'],[9800,'none'],[12000,'none']]},
+  pig1:{file:'hero-pig1',cols:4,rows:1, // rest, wave, cheer, hands on hips. No drawn surprise pose: the startle is a recoil hop.
+   acts:[[1700,2600,1],[2600,3100,2]],
+   move:[[0,'none'],[1600,'none'],[1750,'scale(1.04,.95)'],[1950,'translateY(-14px) scale(.97,1.03)'],[2150,'scale(1.03,.96)'],[2350,'none'],[6900,'none'],[7000,'scale(1.03,.97)'],[7150,'translate(6px,-9px)'],[7350,'translateX(5px)'],[8600,'translateX(5px)'],[9300,'none'],[12000,'none']]},
+  pig2:{file:'hero-pig2',cols:4,rows:1, // rest, worried hand-to-chin, pointing, curious lean
+   acts:[[3300,4200,3],[4200,5400,2],[7050,8800,1]],
+   move:[[0,'none'],[4200,'none'],[4400,'translateX(5px)'],[5400,'translateX(5px)'],[5800,'none'],[7050,'none'],[7250,'translateX(6px)'],[7400,'translateX(5px)'],[7550,'translateX(7px)'],[7700,'translateX(6px)'],[8800,'translateX(6px)'],[9600,'none'],[12000,'none']]},
+  pig3:{file:'hero-pig3',cols:3,rows:1, // rest, thinking hand-to-chin, confident hands on hips
+   acts:[[4000,5800,1],[7300,9300,2]],
+   move:[[0,'none'],[7300,'none'],[7600,'translateY(-2px)'],[9300,'translateY(-2px)'],[9900,'none'],[12000,'none']]}
+ };
+ // Tap reactions (RDUR ms): poses [ms, pose] and a short body move on the sprite, on top of the loop.
+ const R={
+  wolf:{poses:[[0,6],[450,7]],move:[[0,'none'],[450,'translate(2px,2px)'],[650,'translateX(10px)'],[1100,'translateX(10px)'],[1400,'none']]},
+  pig1:{poses:[[0,2],[700,3]],move:[[0,'none'],[120,'scale(1.04,.95)'],[320,'translateY(-16px) scale(.97,1.03)'],[520,'scale(1.03,.96)'],[700,'none'],[1400,'none']]},
+  pig2:{poses:[[0,2],[500,1]],move:[[0,'none'],[100,'translate(6px,-6px)'],[300,'translateX(6px)'],[1100,'translateX(6px)'],[1400,'none']]},
+  pig3:{poses:[[0,2]],move:[[0,'none'],[300,'translateY(-3px)'],[1100,'translateY(-3px)'],[1400,'none']]}
+ };
+ const actors={};let ready=false,failed=false,loading=false,loop=[],timer=0,mode='off';
+ cast.querySelectorAll('.hero-actor').forEach(b=>{const k=b.dataset.actor;actors[k]={k:k,btn:b,body:b.firstElementChild,sprite:b.firstElementChild.firstElementChild,cfg:A[k],pose:-1,react:null,rtimers:[]};
+   b.addEventListener('click',()=>react(actors[k]))});
+ const keys=Object.keys(actors),reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const kf=(m,len)=>m.map(s=>({offset:s[0]/len,transform:s[1],easing:'ease-in-out'}));
+ function show(a,n){if(a.pose===n)return;a.pose=n;const c=a.cfg;
+   a.sprite.style.backgroundPosition=(c.cols>1?(n%c.cols)/(c.cols-1)*100:0)+'% '+(c.rows>1?Math.floor(n/c.cols)/(c.rows-1)*100:0)+'%'}
+ function poseAt(a,t){const c=a.cfg;for(const w of c.acts)if(t>=w[0]&&t<w[1])return w[2];return c.breath?Math.floor(t/BREATH)%c.breath:0}
+ const clock=()=>{const x=loop[0];return x&&x.currentTime!=null?x.currentTime%LOOP:0};
+ // Sets every pose for the current loop time, then sleeps until the next pose change (no per-frame work).
+ function tick(){clearTimeout(timer);timer=0;if(mode!=='live')return;const t=clock();let next=LOOP;
+   keys.forEach(k=>{const a=actors[k],c=a.cfg;if(!a.react)show(a,poseAt(a,t));
+     c.acts.forEach(w=>{if(w[0]>t&&w[0]<next)next=w[0];if(w[1]>t&&w[1]<next)next=w[1]});
+     if(c.breath){const b=(Math.floor(t/BREATH)+1)*BREATH;if(b<next)next=b}});
+   timer=setTimeout(tick,Math.max(16,next-t+4))}
+ function startLoop(){if(loop.length){loop.forEach(x=>x.play());return}
+   keys.forEach(k=>loop.push(actors[k].body.animate(kf(actors[k].cfg.move,LOOP),{duration:LOOP,iterations:Infinity})));
+   if(air){loop.push(air.firstElementChild.animate([{opacity:.7},{opacity:1,offset:.5},{opacity:.7}],{duration:LOOP,iterations:Infinity,easing:'ease-in-out'}));
+     loop.push(air.lastElementChild.animate([{transform:'translateX(-14px)'},{transform:'translateX(14px)',offset:.5},{transform:'translateX(-14px)'}],{duration:LOOP*2,iterations:Infinity,easing:'ease-in-out'}))}
+   const t0=document.timeline.currentTime;loop.forEach(x=>{x.startTime=t0})}
+ function stopLoop(){clearTimeout(timer);timer=0;loop.splice(0).forEach(x=>x.cancel())}
+ function endReaction(a){a.rtimers.splice(0).forEach(clearTimeout);if(a.react)a.react.cancel();a.react=null}
+ // Interruptible: a second tap restarts the reaction; leaving the page or changing mode cancels it.
+ function react(a){if(mode!=='live'&&mode!=='static')return;endReaction(a);const r=R[a.k];
+   a.react=mode==='live'?a.sprite.animate(kf(r.move,RDUR),{duration:RDUR}):{cancel(){}};
+   r.poses.forEach(p=>a.rtimers.push(setTimeout(()=>show(a,p[1]),p[0])));
+   a.rtimers.push(setTimeout(()=>{endReaction(a);if(mode==='live')tick();else show(a,0)},RDUR))}
+ function load(){if(loading)return;loading=true;
+   Promise.all(keys.map(k=>new Promise((res,rej)=>{const im=new Image(),src='assets/ai/'+A[k].file+'-atlas.webp';
+     im.onload=()=>{const done=()=>res(src);im.decode?im.decode().then(done,done):done()};im.onerror=rej;im.src=src})
+     .then(src=>{const a=actors[k],c=a.cfg;a.sprite.style.backgroundImage='url("'+src+'")';a.sprite.style.backgroundSize=c.cols*100+'% '+c.rows*100+'%';show(a,0)})))
+   .then(()=>{ready=true;sync()},()=>{failed=true;cast.classList.add('hero-failed');sync()})}
+ function sync(){const on=doc.classList.contains('ai-art')&&!failed;
+   if(on&&!ready&&document.readyState==='complete')load();
+   const next=!on||!ready?'off':(!page.classList.contains('current')||document.hidden)?'paused':(perf.on||reduce())?'static':'live';
+   if(next===mode)return;mode=next;
+   keys.forEach(k=>endReaction(actors[k]));
+   intro.classList.toggle('hero-live',mode!=='off');
+   if(mode==='live'){startLoop();tick()}
+   else if(mode==='paused'){loop.forEach(x=>x.pause());clearTimeout(timer);timer=0}
+   else{stopLoop();keys.forEach(k=>show(actors[k],0))}}
+ const watch=new MutationObserver(sync);watch.observe(page,{attributes:true,attributeFilter:['class']});watch.observe(doc,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('visibilitychange',sync);
+ const mq=matchMedia('(prefers-reduced-motion: reduce)');if(mq.addEventListener)mq.addEventListener('change',sync);else if(mq.addListener)mq.addListener(sync);
+ window.addEventListener('load',()=>setTimeout(sync,400));
+ // seek(ms): jump the loop to a moment (tests and screenshots only).
+ function seek(ms){loop.forEach(x=>{x.currentTime=ms});tick()}
+ return {sync,seek,get state(){return {mode,ready,failed,clock:Math.round(clock()),poses:keys.map(k=>actors[k].pose),loops:loop.length,
+   running:loop.filter(x=>x.playState==='running').length,reacting:keys.filter(k=>actors[k].react).length,timer:!!timer}}};
+})();
+window.heroScene=heroScene;
+/* === V7 FINALE: the chapter-6 video plays only when clicked; leaving the chapter pauses it and leaves its full screen === */
+(function(){const v=document.getElementById('cemVideo'),b=document.getElementById('cemPlay'),sec=document.getElementById('p6');if(!v||!b||!sec)return;
+ const sync=()=>{b.hidden=!(v.paused&&(v.currentTime===0||v.ended))};
+ b.addEventListener('click',()=>{const r=v.play();if(r&&r.catch)r.catch(()=>{})});
+ ['play','pause','ended','emptied'].forEach(e=>v.addEventListener(e,sync));
+ new MutationObserver(()=>{if(sec.classList.contains('current'))return;if(!v.paused)v.pause();
+   const fe=document.fullscreenElement||document.webkitFullscreenElement,exit=document.exitFullscreen||document.webkitExitFullscreen;
+   if(fe===v&&exit){const r=exit.call(document);if(r&&r.catch)r.catch(()=>{})}}).observe(sec,{attributes:true,attributeFilter:['class']});
+ sync()})();
+/* === end AI ART CHARACTER CONTROLLER === */
+function updateBuilder(){document.querySelectorAll('[data-sc]').forEach(b=>b.classList.toggle('on',b.dataset.sc===scenario));document.querySelectorAll('[data-mat]').forEach(b=>{b.disabled=!available(b.dataset.mat);b.classList.toggle('selected',b.dataset.mat===material)});const h=document.getElementById('house');h.className='house '+material;const r=resources[scenario];document.getElementById('buildStatus').textContent=`You have ${r.coins} ${r.coins===1?'coin':'coins'} and ${r.days} ${r.days===1?'day':'days'}. ${available(material)?`Your ${materials[material].title} house is possible.`:'This house is unavailable.'}`;document.getElementById('outcome').textContent='';stageClear();document.getElementById('gameview').dataset.build=material;wolfRig.reset();aiCharacters.choose(material,true);const wb=document.getElementById('wolfBtn');wb.disabled=false;wb.textContent='Let the wolf blow';syncStageControls();}
+function setScenario(v){if(testInProgress)return;scenario=v;if(!available(material)){material=available('sticks')?'sticks':'straw'}updateBuilder()}
+function setMaterial(v){if(testInProgress||!available(v))return;material=v;updateBuilder()}
+// One source for the result text, whether the animation plays out or is skipped (original wording).
+function outcomeHTML(safe){const message=safe?'The brick house stands! In this familiar storytelling model, strong construction prevents the wolf from blowing it down.':'The house falls! But notice: choosing weaker material does not automatically prove the builder was lazy.';
+ return (safe?'<span class="mint">HOUSE STANDS.</span> ':'<span class="red">HOUSE FALLS.</span> ')+'<span>'+message+'</span>'}
+function skipTest(){
+ if(!testInProgress)return;
+ const safe=material==='bricks',run=++studioRunId;
+ stageClear();aiCharacters.finish(safe);wolfRig.play(safe,true,perf.on);
+ const out=document.getElementById('outcome');
+ out.innerHTML=outcomeHTML(safe);
+ testInProgress=false;syncStageControls();document.getElementById('wolfBtn').disabled=false;
+ document.getElementById('wolfBtn').textContent='↺ Run the test again';
+}
+function blow(){
+ if(testInProgress)return;
+ const run=++studioRunId,safe=material==='bricks',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ stageClear();testInProgress=true;syncStageControls();
+ const wb=document.getElementById('wolfBtn'),out=document.getElementById('outcome');
+ wb.disabled=true;out.textContent='Preparing the wolf for the test…';
+ // Atlas frame zero is rendered immediately before the shared game timeline starts.
+ // Ignores callbacks from interrupted runs.
+ aiCharacters.attack(safe,reduce).then(()=>{
+   if(run!==studioRunId||currentPage!==2)return;
+   out.textContent='The wolf is huffing and puffing…';
+   wolfRig.play(safe,reduce,perf.on);
+   if(!reduce){
+     stageBeat('A deep breath…');
+     stageLater(run,()=>{stageBeat('Huff');stageFX.gust();classroomAudio.play('attack')},1250);
+     stageLater(run,()=>stageBeat('Another breath…'),1810);
+     stageLater(run,()=>{stageBeat('Puff');stageFX.gust();classroomAudio.play('attack')},2600);
+     stageLater(run,()=>{stageBeat(safe?'The house stands':'The house falls');stageFX.dialogue(safe?'Still standing!':'Run!')},3080);
+     stageLater(run,()=>{stageImpact(safe);stageFX.impact()},2700);
+   }
+   stageLater(run,()=>{
+     out.innerHTML=outcomeHTML(safe);
+     classroomAudio.play(safe?'failure':'victory');
+     testInProgress=false;syncStageControls();wb.disabled=false;wb.textContent='↺ Run the test again';
+     stageLater(run,()=>{stageBeat('');stageFX.clear()},1700);
+   },reduce?250:wolfRig.OUTCOME);
+ }).catch(err=>{
+   if(run!==studioRunId)return;
+   testInProgress=false;stageClear();syncStageControls();wb.disabled=false;wb.textContent='↺ Retry the test';
+   out.textContent='The animation could not finish. Switch to Classic art and retry; your selections are safe.';
+   console.error('Game playback error',err);
+ });
+}
+updateBuilder();
+let votes=[0,0,0],voteLog=[];function vote(i){votes[i]++;voteLog.push(i);renderVotes()}function undoVote(){if(!voteLog.length)return;votes[voteLog.pop()]--;renderVotes()}function clearVotes(){votes=[0,0,0];voteLog=[];renderVotes()}function renderVotes(){document.getElementById('undoVote').disabled=!voteLog.length;let sum=votes.reduce((a,b)=>a+b,0);document.getElementById('voteTotal').textContent=sum;votes.forEach((v,i)=>{let pct=sum?Math.round(v/sum*100):0;document.getElementById('pc'+i).textContent=pct+'%';document.getElementById('bar'+i).style.width=pct+'%'})}renderVotes();
+const questions=[
+{q:'In Joseph Jacobs’s 1890 text, what happens to the first two pigs?',choices:['They hide in the brick house.','They are eaten by the wolf.','They defeat the wolf together.'],correct:1,why:'In Jacobs’s telling the wolf eats them; some later retellings let them escape.'},
+{q:'Does Jacobs’s text explicitly describe the first two pigs as “lazy”?',choices:['Yes, several times.','No. This is an interpretation, not an explicit description.','Yes, in the title.'],correct:1,why:'The text says what materials they obtain. Calling them lazy is an interpretive step.'},
+{q:'What ELSE helps the third pig survive in the older story?',choices:['A magic spell.','The wolf becomes friendly.','Clever strategies in repeated encounters.'],correct:2,why:'He outwits the wolf in scenes involving turnips, apples, and a fair.'},
+{q:'What can change when a retelling lets all three pigs survive?',choices:['The emotional and moral emphasis of the story.','Only the number of characters.','Nothing important changes.'],correct:0,why:'A happier ending can shift attention from punishment to safety, cooperation, and second chances.'},
+{q:'Which is the strongest example of literary analysis?',choices:['“The brick house is red.”','“There are three pigs and a wolf.”','“Different endings shape our ideas about responsibility and justice.”'],correct:2,why:'Analysis explains how storytelling choices produce meaning — beyond simply summarizing events.'}
+];
+let qi=0, team=0, scores=[0,0], answered=false;
+function chooseTeam(t){if(answered)return;team=t;document.getElementById('ta').classList.toggle('on',t===0);document.getElementById('tb').classList.toggle('on',t===1);document.getElementById('ta').setAttribute('aria-pressed',String(t===0));document.getElementById('tb').setAttribute('aria-pressed',String(t===1))}
+function renderQuiz(){const q=questions[qi];answered=false;document.getElementById('qCounter').textContent='Question '+(qi+1)+' of '+questions.length;document.getElementById('qTitle').textContent=q.q;document.getElementById('qOptions').innerHTML='';q.choices.forEach((t,i)=>{const b=document.createElement('button');b.className='quiz-option';b.textContent=String.fromCharCode(65+i)+'  ·  '+t;b.onclick=()=>answer(i);document.getElementById('qOptions').appendChild(b)});document.getElementById('qFeedback').textContent='';document.getElementById('qNext').style.display='none';document.getElementById('qNext').textContent=qi===questions.length-1?'See the final lesson →':'Next question →'}
+function quizReviewMode(on){['qTitle','qOptions','qFeedback'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display=on?'none':''});const r=document.getElementById('quizReview'),b=document.getElementById('qReviewBtn');if(r)r.hidden=!on;if(b)b.textContent=on?'Hide answer review':'Show answer review'}
+function toggleQuizReview(){const r=document.getElementById('quizReview');quizReviewMode(!!(r&&r.hidden))}
+function renderQuizReview(show){const r=document.getElementById('quizReview'),b=document.getElementById('qReviewBtn');if(!r)return;quizReviewMode(false);if(b)b.hidden=!show;if(!show){r.textContent='';return}r.innerHTML='<h4>Answer review</h4><ol>'+questions.map(q=>'<li>'+q.q+' <b>'+q.choices[q.correct]+'</b> '+q.why+'</li>').join('')+'</ol>'}
+function answer(i){if(answered)return;answered=true;let q=questions[qi],correct=i===q.correct;if(correct){scores[team]+=10;}document.getElementById('scoreA').textContent=scores[0];document.getElementById('scoreB').textContent=scores[1];document.querySelectorAll('.quiz-option').forEach((b,j)=>{b.disabled=true;if(j===q.correct)b.classList.add('right');else if(j===i)b.classList.add('wrong')});document.getElementById('qFeedback').textContent=(correct?'✓ Correct! ':'✕ Not quite. ')+q.why;document.getElementById('qFeedback').style.color=correct?'var(--mint)':'var(--red)';document.getElementById('qNext').style.display='inline-flex';if(qi===questions.length-1)renderQuizReview(true)}
+function nextQuestion(){if(!answered)return;if(qi===questions.length-1){go(5);return}qi++;renderQuiz();chooseTeam(team===0?1:0)}
+function resetQuiz(){qi=0;team=0;scores=[0,0];answered=false;renderQuizReview(false);document.getElementById('scoreA').textContent='0';document.getElementById('scoreB').textContent='0';renderQuiz();chooseTeam(0)}resetQuiz();
+go(0);navReady=true;
+</script>
+</body>
+</html>

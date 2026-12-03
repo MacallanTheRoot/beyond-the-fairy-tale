@@ -1,0 +1,49 @@
+# Third-party video: not redistributed. It stays in the local offline release only (see README, "Credits").
+assets/videos/
+*.mp4
+
+# Build output (GitHub Pages is built by .github/workflows/pages.yml from tools/build_dist.sh)
+dist/
+release/
+release-ai-studio/
+release-v5/
+
+# Local snapshots of every round (large, private working history)
+backup/
+
+# Test output, screenshots of test runs, performance logs
+tests/results*/
+tests/shots/
+tests/perf/
+tests/last-run-*.txt
+node_modules/
+.playwright*/
+test-results/
+playwright-report/
+
+# Development artifacts not used by the page
+assets/ai/original_v4_clips/
+index-before-v6.html
+The_Three_Little_Pigs_AI_Studio.html
+The_Three_Little_Pigs_Interactive.html
+README_Interactive_Presentation.txt
+AI_STUDIO_README.md
+
+# Assistant briefs, session files and local settings
+.claude/
+CLAUDE*.md
+TLP_*.md
+*.jsonl
+
+# Secrets and OS/editor files
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+.DS_Store
+Thumbs.db
+*.swp
+*.log
+__pycache__/
+*.pyc
